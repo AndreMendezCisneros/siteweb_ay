@@ -5,13 +5,18 @@ import { PageHero } from "@/components/layout/PageHero";
 import { Reveal } from "@/components/ui/Reveal";
 import { Section } from "@/components/ui/Section";
 import { getDict } from "@/lib/i18n";
+import { alternatesFor } from "@/lib/seo";
 
 type Props = { params: Promise<{ locale: string }> };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params;
   const t = getDict(locale).pages.planes;
-  return { title: t.metaTitle, description: t.metaDescription };
+  return {
+    title: t.metaTitle,
+    description: t.metaDescription,
+    alternates: alternatesFor(locale, "/planes"),
+  };
 }
 
 export default async function PlanesPage({ params }: Props) {

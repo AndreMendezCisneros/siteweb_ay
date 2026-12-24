@@ -9,15 +9,20 @@ import { Section, SectionHeading } from "@/components/ui/Section";
 import { CarnetBlock } from "@/components/visuals/CarnetBlock";
 import { ProductGallery } from "@/components/visuals/ProductGallery";
 import { ScreenshotFrame } from "@/components/visuals/ScreenshotFrame";
-import { getAvailableModules, getComingModules } from "@/lib/modules";
+import { getAvailableModules, getComingModules, isNewModule } from "@/lib/modules";
 import { getDict } from "@/lib/i18n";
+import { alternatesFor } from "@/lib/seo";
 
 type Props = { params: Promise<{ locale: string }> };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params;
   const t = getDict(locale).pages.plataforma;
-  return { title: t.metaTitle, description: t.metaDescription };
+  return {
+    title: t.metaTitle,
+    description: t.metaDescription,
+    alternates: alternatesFor(locale, "/plataforma"),
+  };
 }
 
 export default async function PlataformaPage({ params }: Props) {
@@ -47,7 +52,7 @@ export default async function PlataformaPage({ params }: Props) {
           </ul>
           <Reveal delay={100}>
             <ScreenshotFrame
-              src="/images/page_asistencia.png"
+              src="/images/sys_asistencia.webp"
               alt={productVisuals.screens.find((s) => s.key === "asistencia")?.label ?? "Asistencia"}
               caption={productVisuals.galleryCaption}
             />
@@ -88,6 +93,7 @@ export default async function PlataformaPage({ params }: Props) {
               availableLabel={dict.ui.available}
               comingLabel={dict.ui.comingSoon}
               ctaLabel={dict.ui.seeModule}
+              newLabel={isNewModule(mod.slug) ? dict.ui.newLabel : undefined}
             />
           ))}
         </div>

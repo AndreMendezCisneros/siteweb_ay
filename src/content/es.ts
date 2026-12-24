@@ -1,18 +1,22 @@
+import { campaign } from "./campaign";
+
 export const es = {
   locale: "es",
+  season: campaign.es,
   site: {
     name: "AsisAcademy",
-    tagline: "Una plataforma para gestionar y conectar tu colegio",
+    tagline: "Una plataforma para gestionar y conectar tu academia",
     description:
       "Centraliza asistencia, incidencias, carnets, reportes, portal familiar y mensajería — con accesos por rol y una sola fuente de verdad.",
     definition:
-      "AsisAcademy es una plataforma tecnológica de RYJEC para la gestión y digitalización de instituciones educativas.",
-    promise: "Tecnología útil para el colegio: una sola fuente de verdad, con accesos por rol.",
+      "AsisAcademy es una plataforma tecnológica de RYJEC para la gestión y digitalización de academias.",
+    promise: "Tecnología útil para la academia: una sola fuente de verdad, con accesos por rol.",
     url: "https://asisacademy.com",
     ogLocale: "es_PE",
     parentBrand: "RYJEC",
     emails: {
       contact: "contacto@ryjec.com",
+      form: "trabajoandre4@gmail.com",
     },
     phone: "+51 949 261 503",
     phones: ["+51 926 764 186", "+51 947 854 586", "+51 900 116 737"],
@@ -27,12 +31,12 @@ export const es = {
     seeModules: "Ver módulos",
     seePlans: "Ver planes",
     howItWorks: "Cómo funciona",
-    bandTitle: "¿Llevamos AsisAcademy a tu colegio?",
+    bandTitle: "¿Llevamos AsisAcademy a tu academia?",
     bandDescription:
       "Te acompañamos en instalación, capacitación y carnets personalizados. Empieza con una prueba gratuita de 30 días.",
   },
   announcement: {
-    text: "Implementa AsisAcademy en tu colegio · prueba gratuita 30 días",
+    text: "Implementa AsisAcademy en tu academia · prueba gratuita 30 días",
     cta: "Solicitar prueba gratuita",
   },
   nav: [
@@ -51,13 +55,15 @@ export const es = {
     closeMenu: "Cerrar menú",
     available: "Disponible",
     comingSoon: "Próximamente",
+    newLabel: "Nuevo",
+    playVideo: "Reproducir video",
     knowMore: "Ver detalle",
     seeModule: "Ver módulo",
     enter: "Entrar",
     prev: "Anterior",
     next: "Siguiente",
     byRyjec: "Una marca de RYJEC",
-    mockCaption: "Vista real del panel AsisAcademy",
+    mockCaption: "Vista del panel, con datos de demostración",
     notFound: {
       code: "404",
       title: "Página no encontrada",
@@ -76,7 +82,7 @@ export const es = {
       benefits: [
         "Escaneo en segundos en la puerta",
         "Tardanzas y faltas visibles el mismo día",
-        "Historial por estudiante y sección",
+        "Historial por estudiante y aula",
       ],
     },
     {
@@ -85,7 +91,7 @@ export const es = {
       status: "available" as const,
       summary: "Registro por roles, tipos institucionales y seguimiento de reincidencia.",
       description:
-        "Registra y da seguimiento a incidencias con tipos definidos por el colegio. Incluye vista de patrones de reincidencia para dirección.",
+        "Registra y da seguimiento a incidencias con tipos definidos por la academia. Incluye vista de patrones de reincidencia para dirección.",
       benefits: [
         "Tipos de incidencia configurables",
         "Seguimiento por roles",
@@ -109,9 +115,9 @@ export const es = {
       slug: "carnets",
       name: "Carnets",
       status: "available" as const,
-      summary: "Credenciales con la marca del colegio, listas para escanear.",
+      summary: "Credenciales con la marca de la academia, listas para escanear.",
       description:
-        "Credenciales institucionales personalizadas con la marca del colegio, listas para el flujo de escaneo en puerta.",
+        "Credenciales institucionales personalizadas con la marca de la academia, listas para el flujo de escaneo en puerta.",
       benefits: [
         "Marca institucional en cada carnet",
         "Listos para QR o código de barras",
@@ -135,9 +141,9 @@ export const es = {
       slug: "mensajeria",
       name: "Mensajería",
       status: "available" as const,
-      summary: "Comunicación colegio ↔ familias con aplicativo propio.",
+      summary: "Comunicación academia ↔ familias con aplicativo propio.",
       description:
-        "Mensajería en el aplicativo AsisAcademy para que el colegio y las familias se comuniquen con historial y roles claros.",
+        "Mensajería en el aplicativo AsisAcademy para que la academia y las familias se comuniquen con historial y roles claros.",
       benefits: [
         "Aplicativo propio de comunicación",
         "Historial institucional",
@@ -145,22 +151,69 @@ export const es = {
       ],
     },
     {
-      slug: "pagos",
-      name: "Pagos",
-      status: "coming-soon" as const,
-      summary: "Gestión de pensiones y conceptos de cobro.",
+      slug: "notas",
+      name: "Notas y ranking",
+      status: "available" as const,
+      summary: "Notas a mano o con Excel, ranking semanal y promedio del ciclo.",
       description:
-        "Módulo futuro para pensiones y conceptos de cobro. No está disponible ni se vende como funcional hoy.",
-      benefits: ["Pensiones y conceptos", "Seguimiento de pagos", "Visibilidad para administración"],
+        "Carga notas a mano o desde Excel, ordena el ranking por área y publica la semana cuando dirección lo aprueba.",
+      benefits: [
+        "Carga manual o desde Excel",
+        "Ranking semanal y promedio acumulado",
+        "Publicación para las familias en la app",
+      ],
     },
     {
-      slug: "notas",
-      name: "Notas",
-      status: "coming-soon" as const,
-      summary: "Calificaciones y consolidado académico.",
+      slug: "pagos",
+      name: "Pensiones y pagos",
+      status: "available" as const,
+      summary: "Control de pensiones, talleres y conceptos de cobro.",
       description:
-        "Módulo futuro de calificaciones y consolidado académico. Aparece como próximamente, no como disponible.",
-      benefits: ["Calificaciones", "Consolidado académico", "Visibilidad por rol"],
+        "Registra pensiones, talleres y otros conceptos de cobro, y revisa quién está al día y quién tiene pagos pendientes.",
+      benefits: [
+        "Estado de pago por estudiante",
+        "Pensiones, talleres y otros conceptos",
+        "Avisos a las familias",
+      ],
+    },
+    {
+      slug: "personal",
+      name: "Asistencia del personal",
+      status: "available" as const,
+      summary: "Entradas, salidas, horas extra y justificaciones del equipo.",
+      description:
+        "Lleva la asistencia de docentes y personal: llegadas, salidas, tiempo perdido, horas extra, justificaciones y reportes.",
+      benefits: [
+        "Llegadas y salidas del equipo",
+        "Horas extra y tiempo perdido",
+        "Reportes en PDF y Excel",
+      ],
+    },
+    {
+      slug: "citas",
+      name: "Citas con padres",
+      status: "available" as const,
+      summary: "Agenda reuniones con apoderados y guarda el seguimiento.",
+      description:
+        "Programa citas con los apoderados desde el sistema y conserva el registro de cada reunión.",
+      benefits: [
+        "Citas vinculadas al estudiante",
+        "Historial de reuniones",
+        "Seguimiento de compromisos",
+      ],
+    },
+    {
+      slug: "cartillas",
+      name: "Lector de cartillas",
+      status: "available" as const,
+      summary: "Sube las cartillas escaneadas y obtén notas en cinco pasos.",
+      description:
+        "Define la clave, sube el PDF o las fotos de las cartillas, revisa las dudosas, aprueba el lote y envía los resultados a Notas.",
+      benefits: [
+        "Acepta PDF, JPG y PNG",
+        "Puntaje por curso y por área",
+        "Análisis por pregunta y descarga en Excel",
+      ],
     },
     {
       slug: "matricula",
@@ -198,13 +251,13 @@ export const es = {
   messengerApp: {
     title: "App para familias (Android)",
     description:
-      "Los padres y madres pueden descargar AsisAcademy Messenger e instalarla en su celular para recibir y enviar mensajes del colegio.",
+      "Los padres y madres pueden descargar AsisAcademy Messenger e instalarla en su celular para recibir y enviar mensajes de la academia.",
     button: "Descargar APK",
     note: "Archivo Android (.apk). Si el teléfono pide permiso para instalar apps de origen desconocido, actívalo solo para esta instalación.",
     href: "/app/asisacademy_Messenger.apk",
     galleryTitle: "Así se ve la app",
     galleryDescription:
-      "Mensajes, asistencia, incidencias y perfil del apoderado — en el celular, con la misma información del colegio.",
+      "Mensajes, asistencia, incidencias y perfil del apoderado — en el celular, con la misma información de la academia.",
     screens: [
       { src: "/images/app_mensajes.jpg", label: "Mensajes" },
       { src: "/images/app_asistencia.jpg", label: "Asistencias" },
@@ -232,7 +285,7 @@ export const es = {
       name: "Institución A",
       location: "Ayacucho",
       status: "En producción",
-      description: "Institución educativa que ya gestiona asistencia e incidencias con AsisAcademy.",
+      description: "Academia que ya gestiona asistencia e incidencias con AsisAcademy.",
       href: "#",
     },
     {
@@ -240,7 +293,7 @@ export const es = {
       name: "Institución B",
       location: "Ayacucho",
       status: "En producción",
-      description: "Institución educativa que ya opera con AsisAcademy en producción.",
+      description: "Academia que ya opera con AsisAcademy en producción.",
       href: "#",
     },
   ],
@@ -260,8 +313,8 @@ export const es = {
     {
       slug: "gestion",
       name: "Gestión",
-      summary: "Operación diaria + módulos administrativos futuros.",
-      features: ["Todo Académico", "Pagos (próximamente)", "Notas (próximamente)"],
+      summary: "Operación diaria y administración.",
+      features: ["Todo Académico", "Pensiones y pagos", "Notas y ranking", "Personal y citas con padres", "Lector de cartillas"],
     },
     {
       slug: "integral",
@@ -278,7 +331,7 @@ export const es = {
     {
       step: "01",
       title: "Entender",
-      description: "Conocemos al colegio: puerta, horarios, roles y qué duele hoy.",
+      description: "Conocemos a la academia: puerta, horarios, roles y qué duele hoy.",
     },
     {
       step: "02",
@@ -288,7 +341,7 @@ export const es = {
     {
       step: "03",
       title: "Proponer",
-      description: "Armamos una prueba gratuita de 30 días con un grupo reducido, sin detener el colegio.",
+      description: "Armamos una prueba gratuita de 30 días con un grupo reducido, sin detener la academia.",
     },
     {
       step: "04",
@@ -304,19 +357,19 @@ export const es = {
       step: "06",
       title: "Evolucionar",
       description:
-        "Cuando el colegio crece, la plataforma también: pagos y notas siguen como próximos.",
+        "Cuando la academia crece, la plataforma también: suma pensiones, notas o asistencia del personal cuando los necesites.",
     },
   ],
   audiences: [
     {
       slug: "direccion",
       name: "Dirección / Admin",
-      summary: "Configura el colegio, ve indicadores, reportes y alertas de reincidencia.",
+      summary: "Configura la academia, ve indicadores, reportes y alertas de reincidencia.",
     },
     {
       slug: "docentes",
       name: "Docentes y auxiliares",
-      summary: "Puerta y aula: escaneo, asistencia de sección e incidencias del día.",
+      summary: "Puerta y aula: escaneo, asistencia por aula e incidencias del día.",
     },
     {
       slug: "familias",
@@ -326,15 +379,15 @@ export const es = {
   ],
   faq: [
     {
-      q: "¿Para qué tipo de colegio sirve?",
-      a: "AsisAcademy está pensado para instituciones educativas que necesitan control de puerta, incidencias y comunicación con familias. Hoy opera en colegios de Ayacucho-Huamanga.",
+      q: "¿Para qué tipo de academia sirve?",
+      a: "AsisAcademy está pensado para academias preuniversitarias y centros de preparación que necesitan control de puerta, incidencias y comunicación con familias. Hoy opera en academias de Ayacucho-Huamanga.",
     },
     {
       q: "¿Cómo funciona la prueba gratuita?",
-      a: "30 días con un grupo reducido (grado/sección), instalación, capacitación y soporte. WhatsApp comercial: 949 261 503.",
+      a: "30 días con un grupo reducido (aula o ciclo), instalación, capacitación y soporte. WhatsApp comercial: 949 261 503.",
     },
     {
-      q: "¿Qué necesita el colegio para empezar?",
+      q: "¿Qué necesita la academia para empezar?",
       a: "Personal de puerta, un responsable de dirección y datos básicos de estudiantes y horarios. Nosotros configuramos el sistema y los carnets.",
     },
     {
@@ -343,34 +396,36 @@ export const es = {
     },
     {
       q: "¿Incluye pagos y notas?",
-      a: "No están disponibles aún. Aparecen como próximos en el catálogo. No los vendemos como funcionales hoy.",
+      a: "Sí. Pensiones y pagos, notas y ranking, asistencia del personal y citas con padres ya están disponibles. Los puedes incluir desde el inicio o sumarlos después.",
     },
     {
       q: "¿Qué módulos vendrán después?",
-      a: "Pagos, notas, matrícula, alumnos, docentes, aulas y horarios — marcados como Próximamente.",
+      a: "Matrícula, alumnos, docentes, aulas y horarios. Están marcados como Próximamente.",
     },
   ],
   productVisuals: {
     galleryEyebrow: "Producto",
     galleryTitle: "Así se ve AsisAcademy por dentro",
     galleryDescription:
-      "Pantallas reales del sistema: inicio, asistencia, incidencias, padrón, catálogo, reportes, administración y portal familiar.",
+      "Pantallas del sistema con datos de demostración o anonimizados: asistencia, notas, reportes, incidencias y más.",
     galleryCaption: "Interfaz personalizable por institución",
     heroAlt: "Panel de inicio AsisAcademy",
     screens: [
       { key: "inicio", label: "Inicio / dashboard" },
       { key: "asistencia", label: "Control de llegadas" },
+      { key: "notas", label: "Notas y ranking" },
+      { key: "cartillas-clave", label: "Clave de respuestas" },
+      { key: "cartillas-resultados", label: "Resultados de cartillas" },
       { key: "tutor", label: "Escaneo en puerta" },
       { key: "incidencia", label: "Lista de incidencias" },
       { key: "estudiantes", label: "Padrón de estudiantes" },
       { key: "catalogo", label: "Catálogo de faltas" },
       { key: "reportes", label: "Reportes" },
       { key: "administrador", label: "Configuración" },
-      { key: "portal", label: "Portal de padres" },
     ],
-    carnetTitle: "Carnets con la marca de tu colegio",
+    carnetTitle: "Carnets con la marca de tu academia",
     carnetDescription:
-      "Diseñamos credenciales listas para escanear, con tipografía, colores y detalles alineados a la identidad institucional. Cada colegio luce distinto sin perder el flujo de puerta.",
+      "Diseñamos credenciales listas para escanear, con tipografía, colores y detalles alineados a la identidad institucional. Cada academia luce distinta sin perder el flujo de puerta.",
     carnetAlt: "Ejemplo de carnet AsisAcademy",
     carnetPoints: [
       "Logo y colores institucionales en el carnet",
@@ -381,34 +436,40 @@ export const es = {
   },
   personalization: {
     eyebrow: "Personalización",
-    title: "Tu colegio, con su propia identidad visual",
+    title: "Tu academia, con su propia identidad visual",
     description:
       "AsisAcademy no impone una sola cara. Adaptamos colores, logo, carnets y pantallas a la institución: la plataforma se siente tuya desde el primer día.",
     features: [
       "Paleta institucional en botones, menú y acentos de la interfaz.",
-      "Logo del colegio en carnets, encabezados y portal familiar.",
+      "Logo de la academia en carnets, encabezados y portal familiar.",
       "Horarios de llegada/salida y límites por nivel configurables.",
       "Catálogo de faltas y severidades definidos con dirección.",
     ],
     examplesTitle: "Ejemplos de look institucional",
     examples: [
       {
-        name: "Colegio Verde Andes",
+        name: "Academia Verde Andes",
         vibe: "Verdes institucionales en menú y botones; carnet con escudo propio y tipografía serena.",
         accent: "#15803d",
       },
       {
-        name: "Instituto Horizonte",
+        name: "Academia Horizonte",
         vibe: "Azul marino en sidebar y celeste en progreso; portal padres con la misma identidad.",
         accent: "#1d4ed8",
       },
       {
-        name: "Liceo Aurora",
+        name: "Academia Aurora",
         vibe: "Morado AsisAcademy + celeste tecnológico; carnets con gradiente de marca y foto circular.",
         accent: "#5b21e6",
       },
     ],
     note: "Los nombres anteriores son ejemplos ilustrativos de personalización visual. No representan clientes adicionales a las instituciones en producción listadas en el sitio.",
+  },
+  newModules: {
+    eyebrow: "Novedades",
+    title: "Módulos nuevos",
+    description: "Ya puedes sumarlos a tu plan. Actívalos juntos o empieza por el que más te urge.",
+    imageCaption: "Notas semanales, con datos de demostración",
   },
   home: {
     heroEyebrow: "AsisAcademy · RYJEC",
@@ -427,16 +488,16 @@ export const es = {
     withItems: [
       "Escaneo en la puerta e indicadores para dirección el mismo día.",
       "Portal autorizado y mensajería en aplicativo propio para las familias.",
-      "Una sola fuente de verdad, lista para crecer con pagos y notas (próximos).",
+      "Una sola fuente de verdad, que ahora también reúne pensiones, notas y personal.",
     ],
     modulesEyebrow: "Módulos",
     modulesTitle: "Lo que ya puedes usar hoy",
     modulesDescription:
-      "Seis módulos en producción. Lo demás aparece como próximamente — no lo vendemos como listo.",
+      "De la puerta a las notas y las pensiones. Lo que aún está en desarrollo aparece aparte, como próximamente.",
     methodEyebrow: "Cómo funciona",
     methodTitle: "Qué implica cada etapa",
     methodDescription:
-      "Seis etapas. Una relación de largo plazo: de la prueba gratuita a una plataforma que puede crecer con el colegio.",
+      "Seis etapas. Una relación de largo plazo: de la prueba gratuita a una plataforma que puede crecer con la academia.",
     audiencesEyebrow: "Audiencias",
     audiencesTitle: "Para quién es AsisAcademy",
     audiencesDescription: "Cada perfil ve lo que le corresponde. La información es la misma; el acceso, no.",
@@ -447,14 +508,14 @@ export const es = {
     institutionsEyebrow: "Ya usan AsisAcademy",
     institutionsTitle: "Instituciones en producción",
     institutionsDescription:
-      "Colegios que ya gestionan asistencia e incidencias con la plataforma.",
+      "Academias que ya gestionan asistencia e incidencias con la plataforma.",
     plansEyebrow: "Planes",
     plansTitle: "Elige el alcance, no un precio inventado",
     plansDescription:
       "Cuatro niveles configurables. Sin tarifas publicadas: consulta la prueba gratuita y te armamos la propuesta.",
     faqEyebrow: "FAQ",
     faqTitle: "Preguntas frecuentes",
-    valueTitle: "Tecnología útil para el colegio, hecha por RYJEC",
+    valueTitle: "Tecnología útil para la academia, hecha por RYJEC",
     valuePoints: [
       {
         title: "Una fuente de verdad",
@@ -465,8 +526,8 @@ export const es = {
         text: "Cada perfil ve lo que le corresponde. La información es la misma; el permiso, no.",
       },
       {
-        title: "Crece con el colegio",
-        text: "Hoy seis módulos en producción. Pagos y notas están marcados como próximos, no como vendidos.",
+        title: "Crece con la academia",
+        text: "Empieza con asistencia y suma pensiones, notas, personal o citas con padres cuando los necesites.",
       },
     ],
   },
@@ -474,11 +535,11 @@ export const es = {
     plataforma: {
       metaTitle: "Plataforma",
       metaDescription:
-        "AsisAcademy: base operativa del colegio con asistencia, incidencias, carnets, portal y mensajería.",
+        "AsisAcademy: base operativa de la academia con asistencia, incidencias, carnets, portal y mensajería.",
       heroEyebrow: "Plataforma",
       heroTitle: "No es solo un control de asistencia",
       heroDescription:
-        "Es la base operativa del colegio: escaneo, historial de incidencias, indicadores, credenciales, portal familiar y mensajería en aplicativo propio.",
+        "Es la base operativa de la academia: escaneo, historial de incidencias, indicadores, credenciales, portal familiar y mensajería en aplicativo propio.",
     },
     modulos: {
       metaTitle: "Módulos",
@@ -492,11 +553,11 @@ export const es = {
     },
     comoFunciona: {
       metaTitle: "Cómo funciona",
-      metaDescription: "Implementación AsisAcademy: de la prueba gratuita a la evolución del colegio.",
+      metaDescription: "Implementación AsisAcademy: de la prueba gratuita a la evolución de la academia.",
       heroEyebrow: "Cómo funciona",
       heroTitle: "Del piloto a una plataforma que crece",
       heroDescription:
-        "Trabajamos con un proceso claro para implementar AsisAcademy sin detener la operación del colegio.",
+        "Trabajamos con un proceso claro para implementar AsisAcademy sin detener la operación de la academia.",
     },
     instituciones: {
       metaTitle: "Instituciones",
@@ -504,7 +565,7 @@ export const es = {
       heroEyebrow: "Instituciones",
       heroTitle: "Instituciones que confían en AsisAcademy",
       heroDescription:
-        "Colegios en Ayacucho-Huamanga que ya gestionan asistencia e incidencias con la plataforma.",
+        "Academias en Ayacucho-Huamanga que ya gestionan asistencia e incidencias con la plataforma.",
     },
     planes: {
       metaTitle: "Planes",
@@ -512,14 +573,14 @@ export const es = {
       heroEyebrow: "Planes",
       heroTitle: "Elige el alcance",
       heroDescription:
-        "Cuatro niveles. Consulta la prueba gratuita y armamos la propuesta según tu colegio.",
+        "Cuatro niveles. Consulta la prueba gratuita y armamos la propuesta según tu academia.",
       note: "No publicamos tarifas. Cada propuesta se define con tu contexto real.",
     },
     nosotros: {
       metaTitle: "Nosotros",
       metaDescription: "AsisAcademy es una marca de RYJEC nacida en Ayacucho.",
       heroEyebrow: "Nosotros",
-      heroTitle: "Tecnología útil para el colegio, hecha por RYJEC",
+      heroTitle: "Tecnología útil para la academia, hecha por RYJEC",
       heroDescription:
         "AsisAcademy nace en Ayacucho para reemplazar planillas y chats improvisados: una sola fuente de verdad, con accesos por rol.",
       teamTitle: "Equipo RYJEC",
@@ -532,14 +593,14 @@ export const es = {
       heroEyebrow: "Contacto",
       heroTitle: "Solicita tu prueba gratuita",
       heroDescription:
-        "Cuéntanos sobre tu colegio. Respondemos por WhatsApp o correo con claridad sobre el piloto de 30 días.",
+        "Cuéntanos sobre tu academia. Respondemos por WhatsApp o correo con claridad sobre el piloto de 30 días.",
       formTitle: "Formulario de solicitud",
       formDescription: "Completa los datos o escríbenos por WhatsApp.",
       whatsappLabel: "WhatsApp comercial",
       phonesTitle: "Teléfonos",
       afterTitle: "Qué pasa después",
       afterSteps: [
-        { title: "Entendemos.", text: "Leemos el contexto de tu colegio." },
+        { title: "Entendemos.", text: "Leemos el contexto de tu academia." },
         { title: "Respondemos.", text: "Te escribimos con siguientes pasos del piloto." },
         { title: "Proponemos.", text: "Si hay encaje, armamos la prueba gratuita de 30 días." },
       ],
@@ -557,7 +618,7 @@ export const es = {
         },
         {
           heading: "Datos",
-          body: "Nombre, correo, teléfono, colegio y el contenido de tu consulta.",
+          body: "Nombre, correo, teléfono, academia y el contenido de tu consulta.",
         },
         {
           heading: "Finalidad",
@@ -620,28 +681,29 @@ export const es = {
   form: {
     name: "Nombre",
     email: "Correo",
-    school: "Colegio",
+    school: "Academia",
     phone: "Teléfono (opcional)",
-    need: "Cuéntanos sobre tu colegio",
+    need: "Cuéntanos sobre tu academia",
     needPlaceholder: "Tamaño aproximado, puerta, qué quieres mejorar…",
     sending: "Enviando…",
     errors: {
       name: "Ingresa tu nombre.",
       email: "Ingresa tu correo.",
       emailInvalid: "Ingresa un correo válido.",
-      school: "Ingresa el nombre del colegio.",
+      school: "Ingresa el nombre de la academia.",
       need: "Cuéntanos un poco más.",
       generic: "Hubo un problema. Escríbenos por WhatsApp al 949 261 503.",
     },
     success: {
-      title: "Solicitud registrada",
-      body: "Recibimos tu solicitud de prueba gratuita. Te responderemos con claridad sobre el siguiente paso.",
-      another: "Enviar otra solicitud",
-      openEmail: "Abrir en tu correo",
+      title: "Falta un paso: envíanos tu mensaje",
+      body: "Ya preparamos tu mensaje con los datos que escribiste. Elige cómo enviarlo y te responderemos por ese medio.",
+      openWhatsapp: "Enviar por WhatsApp",
+      openEmail: "Enviar por correo",
+      another: "Volver al formulario",
     },
   },
   footer: {
-    tagline: "Plataforma de gestión escolar. Una marca de RYJEC.",
+    tagline: "Plataforma de gestión para academias. Una marca de RYJEC.",
     product: "Producto",
     company: "Empresa",
     legal: "Legal",
@@ -653,7 +715,7 @@ export const es = {
   },
   whatsappFloat: {
     label: "Solicitar prueba gratuita por WhatsApp",
-    message: "Hola AsisAcademy, quiero solicitar la prueba gratuita de 30 días para mi colegio.",
+    message: "Hola AsisAcademy, quiero solicitar la prueba gratuita de 30 días para mi academia.",
   },
 };
 

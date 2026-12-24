@@ -21,6 +21,7 @@
   --shadow-sm: 0 1px 2px rgb(15 23 42 / 0.06);
   --shadow-md: 0 8px 24px rgb(15 23 42 / 0.08);
   --container: 72rem;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
 }
 
 @theme inline {
@@ -72,7 +73,7 @@ body {
 }
 
 .animate-fade-up {
-  animation: fade-up 0.7s ease-out both;
+  animation: fade-up 0.6s var(--ease-out) both;
 }
 
 .text-link {
@@ -109,10 +110,10 @@ body {
 
 .reveal {
   opacity: 0;
-  transform: translateY(1.25rem);
+  transform: translateY(0.75rem);
   transition:
-    opacity 0.65s ease-out,
-    transform 0.65s ease-out;
+    opacity 500ms var(--ease-out),
+    transform 500ms var(--ease-out);
 }
 
 .reveal.is-visible {
@@ -120,25 +121,13 @@ body {
   transform: translateY(0);
 }
 
-@keyframes wsp-levitate {
-  0%,
-  100% {
-    transform: translateY(0);
+@media (hover: hover) and (pointer: fine) {
+  .module-card:hover {
+    border-color: color-mix(in srgb, var(--primary) 45%, transparent);
+    box-shadow:
+      0 0 0 1px color-mix(in srgb, var(--primary) 20%, transparent),
+      var(--shadow-md);
   }
-  50% {
-    transform: translateY(-6px);
-  }
-}
-
-.wsp-float {
-  animation: wsp-levitate 3.2s ease-in-out infinite;
-}
-
-.module-card:hover {
-  border-color: color-mix(in srgb, var(--primary) 45%, transparent);
-  box-shadow:
-    0 0 0 1px color-mix(in srgb, var(--primary) 20%, transparent),
-    var(--shadow-md);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -146,8 +135,7 @@ body {
     scroll-behavior: auto;
   }
 
-  .animate-fade-up,
-  .wsp-float {
+  .animate-fade-up {
     animation: none !important;
   }
 
@@ -155,5 +143,389 @@ body {
     opacity: 1 !important;
     transform: none !important;
     transition: none !important;
+  }
+}
+
+/* ---------- Movimiento compartido ---------- */
+.press {
+  transition:
+    transform 160ms var(--ease-out),
+    background-color 200ms ease,
+    border-color 200ms ease,
+    color 200ms ease;
+}
+
+.press:active {
+  transform: scale(0.97);
+}
+
+/* ---------- Campaña navideña (se controla en src/lib/season.ts) ---------- */
+.offer-bar {
+  background: linear-gradient(90deg, #9f1239, #5b21e6);
+}
+
+.offer-card {
+  background: radial-gradient(ellipse 60% 90% at 100% 0%, rgb(34 199 242 / 0.3), transparent 60%), linear-gradient(135deg, #9f1239 0%, #5b21e6 62%, #4316b4 100%);
+}
+
+.garland {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 34px;
+  pointer-events: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='34'%3E%3Cpath d='M0 1Q50 27 100 1Q150 27 200 1' fill='none' stroke='%23fff' stroke-opacity='.35'/%3E%3C/svg%3E") 0 0 / 200px 34px repeat-x;
+}
+
+.garland::before,
+.garland::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  animation: twinkle 2.8s ease-in-out infinite alternate;
+}
+
+.garland::before {
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='34'%3E%3Ccircle cx='22' cy='13' r='8' fill='%23ffd27a' fill-opacity='.22'/%3E%3Ccircle cx='22' cy='13' r='3.6' fill='%23ffd27a'/%3E%3Ccircle cx='78' cy='13' r='8' fill='%23ff7a8a' fill-opacity='.22'/%3E%3Ccircle cx='78' cy='13' r='3.6' fill='%23ff7a8a'/%3E%3Ccircle cx='150' cy='17' r='8' fill='%238be8ff' fill-opacity='.22'/%3E%3Ccircle cx='150' cy='17' r='3.6' fill='%238be8ff'/%3E%3C/svg%3E") 0 0 / 200px 34px repeat-x;
+}
+
+.garland::after {
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='34'%3E%3Ccircle cx='50' cy='17' r='8' fill='%238be8ff' fill-opacity='.22'/%3E%3Ccircle cx='50' cy='17' r='3.6' fill='%238be8ff'/%3E%3Ccircle cx='122' cy='13' r='8' fill='%23ff7a8a' fill-opacity='.22'/%3E%3Ccircle cx='122' cy='13' r='3.6' fill='%23ff7a8a'/%3E%3Ccircle cx='178' cy='13' r='8' fill='%23ffd27a' fill-opacity='.22'/%3E%3Ccircle cx='178' cy='13' r='3.6' fill='%23ffd27a'/%3E%3C/svg%3E") 0 0 / 200px 34px repeat-x;
+  animation-delay: -2.8s;
+}
+
+@keyframes twinkle {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0.4;
+  }
+}
+
+/* Dos capas que solo mueven transform: no recalculan diseño ni pintan de nuevo. */
+.snow {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.snow::before,
+.snow::after {
+  content: "";
+  position: absolute;
+  inset: -320px 0 0;
+  background-size: 320px 320px;
+  animation: snowfall 22s linear infinite;
+}
+
+.snow::before {
+  opacity: 0.55;
+  background-image:
+    radial-gradient(circle at 40px 60px, #fff 1.6px, transparent 2.2px),
+    radial-gradient(circle at 210px 130px, #fff 1.3px, transparent 1.9px),
+    radial-gradient(circle at 120px 250px, #fff 1.8px, transparent 2.4px),
+    radial-gradient(circle at 290px 290px, #fff 1.2px, transparent 1.8px);
+}
+
+.snow::after {
+  opacity: 0.35;
+  animation-duration: 36s;
+  background-image:
+    radial-gradient(circle at 90px 20px, #fff 1px, transparent 1.6px),
+    radial-gradient(circle at 260px 70px, #fff 1px, transparent 1.6px),
+    radial-gradient(circle at 30px 190px, #fff 1.1px, transparent 1.7px),
+    radial-gradient(circle at 180px 220px, #fff 1px, transparent 1.6px);
+}
+
+@keyframes snowfall {
+  to {
+    transform: translateY(320px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .garland::before,
+  .garland::after,
+  .snow::before,
+  .snow::after {
+    animation: none;
+  }
+
+  .press:active {
+    transform: none;
+  }
+}
+
+/* ---------- Preguntas frecuentes ---------- */
+.faq-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition:
+    grid-template-rows 200ms var(--ease-out),
+    opacity 200ms ease;
+}
+
+.faq-panel[data-open="true"] {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .faq-panel {
+    transition: opacity 200ms ease;
+  }
+}
+
+/* ---------- Navidad: nieve acumulada, gorro y mascota ---------- */
+.snowbank {
+  position: absolute;
+  inset: auto 0 -1px;
+  height: 90px;
+  pointer-events: none;
+}
+
+.snowbank::before,
+.snowbank::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.snowbank::before {
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='640' height='90'%3E%3Cpath d='M60 8l13 23h-5l11 23h-37l11-23h-5Z' fill='%231d6b52'/%3E%3Cpath d='M60 8l7 12q-7 5-14 0Z' fill='%23fff'/%3E%3Cpath d='M92 24l9 16h-4l8 16h-26l8-16h-4Z' fill='%231d6b52'/%3E%3Cpath d='M92 24l5 9q-5 4-10 0Z' fill='%23fff'/%3E%3Cpath d='M300 26l11 19h-5l9 19h-31l9-19h-5Z' fill='%231d6b52'/%3E%3Cpath d='M300 26l6 11q-6 5-12 0Z' fill='%23fff'/%3E%3Cpath d='M332 14l14 24h-6l12 24h-39l12-24h-6Z' fill='%231d6b52'/%3E%3Cpath d='M332 14l8 13q-8 6-15 0Z' fill='%23fff'/%3E%3Cpath d='M520 22l10 17h-4l8 17h-27l8-17h-4Z' fill='%231d6b52'/%3E%3Cpath d='M520 22l5 9q-5 4-10 0Z' fill='%23fff'/%3E%3Cpath d='M548 6l13 24h-6l11 24h-38l11-24h-6Z' fill='%231d6b52'/%3E%3Cpath d='M548 6l7 13q-7 6-15 0Z' fill='%23fff'/%3E%3Cpath d='M0 62C90 44 160 74 250 70S430 50 500 58 600 70 640 62V90H0Z' fill='%23fff' fill-opacity='.55'/%3E%3C/svg%3E") 0 100% / 640px 90px repeat-x;
+}
+
+.snowbank::after {
+  background: var(--background);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='640' height='90'%3E%3Cpath d='M0 74C80 52 150 60 230 72S400 86 480 70 600 60 640 74V90H0Z'/%3E%3C/svg%3E") 0 100% / 640px 90px repeat-x;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='640' height='90'%3E%3Cpath d='M0 74C80 52 150 60 230 72S400 86 480 70 600 60 640 74V90H0Z'/%3E%3C/svg%3E") 0 100% / 640px 90px repeat-x;
+}
+
+.santa-hat {
+  position: absolute;
+  top: -9px;
+  right: -9px;
+  width: 27px;
+  transform: rotate(16deg);
+  pointer-events: none;
+}
+
+/* En celular va sobre el botón de WhatsApp para no tapar el texto. */
+.mascot {
+  position: fixed;
+  right: 1.25rem;
+  bottom: 5.5rem;
+  z-index: 40;
+  width: 56px;
+}
+
+.mascot-button {
+  display: block;
+  width: 100%;
+  cursor: pointer;
+  transform-origin: 50% 100%;
+  filter: drop-shadow(0 4px 8px rgb(15 23 42 / 0.28));
+  transition: transform 160ms var(--ease-out);
+}
+
+.mascot-button:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 4px;
+  border-radius: 12px;
+}
+
+.mascot-button:active {
+  transform: scale(0.94);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .mascot-button:hover:not(:active) {
+    transform: translateY(-4px) rotate(-3deg);
+  }
+}
+
+.llama-eyes {
+  transform-origin: 60px 63px;
+  animation: blink 5s linear infinite;
+}
+
+.mascot-hint {
+  position: absolute;
+  top: 6px;
+  right: calc(100% + 8px);
+  width: max-content;
+  padding: 0.4rem 0.75rem;
+  border-radius: 12px 12px 2px;
+  background: #fff;
+  color: #b3202f;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  box-shadow: 0 4px 14px rgb(15 23 42 / 0.18);
+  pointer-events: none;
+  opacity: 0;
+  animation: hint 6s var(--ease-out) 2.5s both;
+}
+
+@media (min-width: 640px) {
+  .mascot {
+    right: auto;
+    left: 1.25rem;
+    bottom: 1rem;
+    width: 84px;
+  }
+
+  .mascot-hint {
+    right: auto;
+    left: calc(100% + 8px);
+    border-radius: 12px 12px 12px 2px;
+  }
+}
+
+.snowstorm {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.snowstorm-flakes {
+  position: absolute;
+  inset: 0;
+  transition: opacity 400ms ease;
+}
+
+.snowstorm-flakes span {
+  position: absolute;
+  top: -20px;
+  left: var(--x);
+  width: var(--size);
+  height: var(--size);
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 4px rgb(100 130 170 / 0.55);
+  animation: flake var(--time) linear var(--wait) infinite backwards;
+}
+
+.snowstorm-pile {
+  position: absolute;
+  inset: -90px 0 0;
+  transition: transform 2400ms cubic-bezier(0.77, 0, 0.175, 1);
+}
+
+.snowstorm-pile::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 90px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='640' height='90'%3E%3Cpath d='M0 34C80 6 150 10 230 28S400 52 480 30 600 14 640 34V90H0Z' fill='%23fff'/%3E%3C/svg%3E") 0 100% / 640px 90px repeat-x;
+}
+
+.snowstorm-pile::after {
+  content: "";
+  position: absolute;
+  inset: 89px 0 0;
+  z-index: -1;
+  background: linear-gradient(#fff, #e6f0fa);
+}
+
+.snowstorm-message {
+  position: absolute;
+  inset: 90px 0 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  padding: 1.5rem;
+  text-align: center;
+}
+
+@starting-style {
+  .snowstorm-pile {
+    transform: translateY(100%);
+  }
+}
+
+.snowstorm[data-phase="clearing"] {
+  pointer-events: none;
+}
+
+.snowstorm[data-phase="clearing"] .snowstorm-pile {
+  transform: translateY(100%);
+  transition-duration: 700ms;
+}
+
+.snowstorm[data-phase="clearing"] .snowstorm-flakes {
+  opacity: 0;
+}
+
+@keyframes flake {
+  from {
+    transform: translate(0, 0);
+  }
+  to {
+    transform: translate(var(--drift), calc(100vh + 40px));
+  }
+}
+
+@keyframes blink {
+  0%,
+  95%,
+  100% {
+    transform: scaleY(1);
+  }
+  97.5% {
+    transform: scaleY(0.1);
+  }
+}
+
+@keyframes hint {
+  0% {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  5%,
+  94% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .llama-eyes {
+    animation: none;
+  }
+
+  .mascot-button:hover,
+  .mascot-button:active {
+    transform: none !important;
+  }
+
+  .snowstorm-flakes {
+    display: none;
+  }
+
+  .snowstorm-pile,
+  .snowstorm[data-phase="clearing"] .snowstorm-pile {
+    transform: none;
+    transition: opacity 300ms ease;
+  }
+
+  .snowstorm[data-phase="clearing"] .snowstorm-pile {
+    opacity: 0;
+  }
+
+  @starting-style {
+    .snowstorm-pile {
+      opacity: 0;
+      transform: none;
+    }
   }
 }

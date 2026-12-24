@@ -24,9 +24,11 @@ export function FaqList({ items }: { items: readonly { q: string; a: string }[] 
                 {isOpen ? "−" : "+"}
               </span>
             </button>
-            {isOpen ? (
-              <p className="px-5 pb-4 text-sm leading-relaxed text-muted">{item.a}</p>
-            ) : null}
+            <div className="faq-panel" data-open={isOpen} inert={!isOpen}>
+              <div className="overflow-hidden">
+                <p className="px-5 pb-4 text-sm leading-relaxed text-muted">{item.a}</p>
+              </div>
+            </div>
           </li>
         );
       })}

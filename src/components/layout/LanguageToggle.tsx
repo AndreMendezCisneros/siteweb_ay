@@ -19,7 +19,7 @@ export function LanguageToggle({ current }: { current: string }) {
           key={locale}
           href={`/${locale}${rest}`}
           aria-current={current === locale ? "true" : undefined}
-          className={`rounded-full px-2.5 py-1 uppercase tracking-wide transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-primary ${
+          className={`rounded-full px-2 py-1 uppercase max-[400px]:px-1.5 sm:px-2.5 tracking-wide transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-primary ${
             current === locale ? "bg-primary text-white" : "text-muted hover:text-primary"
           }`}
         >

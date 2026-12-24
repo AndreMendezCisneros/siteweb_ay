@@ -2,12 +2,16 @@ import type { Metadata } from "next";
 import { PageHero } from "@/components/layout/PageHero";
 import { Section } from "@/components/ui/Section";
 import { getDict } from "@/lib/i18n";
+import { alternatesFor } from "@/lib/seo";
 
 type Props = { params: Promise<{ locale: string }> };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params;
-  return { title: getDict(locale).pages.legalTerminos.metaTitle };
+  return {
+    title: getDict(locale).pages.legalTerminos.metaTitle,
+    alternates: alternatesFor(locale, "/legal/terminos"),
+  };
 }
 
 export default async function TerminosPage({ params }: Props) {

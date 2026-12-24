@@ -24,10 +24,11 @@ export function ScreenshotFrame({
         <Image
           src={src}
           alt={alt}
-          width={1280}
-          height={800}
-          priority={priority}
-          className="h-auto w-full object-cover object-top"
+          width={1164}
+          height={612}
+          preload={priority}
+          sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 36rem"
+          className="aspect-[19/10] h-auto w-full object-cover object-top"
         />
       </div>
       {caption ? <figcaption className="mt-3 text-xs text-muted">{caption}</figcaption> : null}

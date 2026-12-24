@@ -4,13 +4,18 @@ import { PageHero } from "@/components/layout/PageHero";
 import { Reveal } from "@/components/ui/Reveal";
 import { Section } from "@/components/ui/Section";
 import { getDict } from "@/lib/i18n";
+import { alternatesFor } from "@/lib/seo";
 
 type Props = { params: Promise<{ locale: string }> };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params;
   const t = getDict(locale).pages.instituciones;
-  return { title: t.metaTitle, description: t.metaDescription };
+  return {
+    title: t.metaTitle,
+    description: t.metaDescription,
+    alternates: alternatesFor(locale, "/instituciones"),
+  };
 }
 
 export default async function InstitucionesPage({ params }: Props) {
@@ -34,14 +39,6 @@ export default async function InstitucionesPage({ params }: Props) {
                 </h2>
                 <p className="mt-1 text-sm text-muted">{inst.location}</p>
                 <p className="mt-4 flex-1 text-base leading-relaxed text-muted">{inst.description}</p>
-                <a
-                  href={inst.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-link mt-6 inline-block text-sm"
-                >
-                  {dict.ui.enter} →
-                </a>
               </Reveal>
             </li>
           ))}

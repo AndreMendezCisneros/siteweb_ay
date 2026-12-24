@@ -5,8 +5,15 @@ import { AnnouncementBar } from "@/components/layout/AnnouncementBar";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
 import { WhatsAppFloat } from "@/components/layout/WhatsAppFloat";
+import { SeasonMascot } from "@/components/season/Decor";
+import { OfferBar } from "@/components/season/OfferBar";
 import { getDict, isLocale, locales } from "@/lib/i18n";
+import { isOfferLive, isSeason } from "@/lib/season";
+import { alternatesFor } from "@/lib/seo";
 import "../globals.css";
+
+// Regenera cada hora para que la campaña se apague sola en su fecha.
+export const revalidate = 3600;
 
 const sourceSans = Source_Sans_3({
   variable: "--font-source-sans",
@@ -63,10 +70,7 @@ export async function generateMetadata({
       description: site.description,
       images: [{ url: "/images/logo_asisacademy.png", width: 512, height: 512, alt: site.name }],
     },
-    alternates: {
-      canonical: `/${locale}`,
-      languages: Object.fromEntries(locales.map((l) => [l, `/${l}`])),
-    },
+    alternates: alternatesFor(locale),
   };
 }
 
@@ -107,22 +111,37 @@ export default async function LocaleLayout({ children, params }: Props) {
         >
           {dict.ui.skipToContent}
         </a>
-        <AnnouncementBar
-          text={dict.announcement.text}
-          cta={dict.announcement.cta}
-          href={`/${locale}/contacto`}
-        />
+        {isOfferLive() ? (
+          <OfferBar
+            text={dict.season.bar}
+            cta={dict.season.barCta}
+            href={`/${locale}/promocion`}
+          />
+        ) : (
+          <AnnouncementBar
+            text={dict.announcement.text}
+            cta={dict.announcement.cta}
+            href={`/${locale}/contacto`}
+          />
+        )}
         <Header
           locale={locale}
           nav={dict.nav}
           ctaLabel={dict.cta.primary}
           openMenuLabel={dict.ui.openMenu}
           closeMenuLabel={dict.ui.closeMenu}
+          festive={isSeason()}
         />
         <main id="contenido-principal" className="flex-1">
           {children}
         </main>
         <Footer locale={locale} dict={dict} />
+        <SeasonMascot
+          label={dict.season.mascot.label}
+          hint={dict.season.mascot.hint}
+          greeting={dict.season.mascot.greeting}
+          wish={dict.season.mascot.wish}
+        />
         <WhatsAppFloat
           digits={dict.site.whatsappDigits}
           label={dict.whatsappFloat.label}

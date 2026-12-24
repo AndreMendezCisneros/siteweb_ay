@@ -3,14 +3,16 @@ import { CtaBand } from "@/components/home/CtaBand";
 import { FaqList } from "@/components/home/FaqList";
 import { Hero } from "@/components/home/Hero";
 import { MessengerAppSection } from "@/components/home/MessengerAppSection";
+import { NewModules } from "@/components/home/NewModules";
 import { PersonalizationBlock } from "@/components/home/PersonalizationBlock";
 import { ModuleCard } from "@/components/modulos/ModuleCard";
+import { OfferSection } from "@/components/season/OfferSection";
 import { Reveal } from "@/components/ui/Reveal";
 import { Section, SectionHeading } from "@/components/ui/Section";
 import { StatusBadge } from "@/components/ui/StatusBadge";
 import { CarnetBlock } from "@/components/visuals/CarnetBlock";
 import { ProductGallery } from "@/components/visuals/ProductGallery";
-import { getAvailableModules, getComingModules } from "@/lib/modules";
+import { getAvailableModules, getComingModules, isNewModule } from "@/lib/modules";
 import { getDict } from "@/lib/i18n";
 
 export default async function HomePage({
@@ -27,6 +29,10 @@ export default async function HomePage({
   return (
     <>
       <Hero locale={locale} dict={dict} />
+
+      <OfferSection locale={locale} dict={dict} />
+
+      <NewModules locale={locale} dict={dict} />
 
       <Section>
         <Reveal>
@@ -98,7 +104,7 @@ export default async function HomePage({
         </div>
         <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {available.map((mod, index) => (
-            <Reveal key={mod.slug} delay={index * 60} className="h-full">
+            <Reveal key={mod.slug} delay={(index % 3) * 60} className="h-full">
               <ModuleCard
                 href={`/${locale}/modulos/${mod.slug}`}
                 name={mod.name}
@@ -107,6 +113,7 @@ export default async function HomePage({
                 availableLabel={dict.ui.available}
                 comingLabel={dict.ui.comingSoon}
                 ctaLabel={dict.ui.seeModule}
+                newLabel={isNewModule(mod.slug) ? dict.ui.newLabel : undefined}
               />
             </Reveal>
           ))}
@@ -155,7 +162,7 @@ export default async function HomePage({
                 delay={index * 60}
                 className="h-full rounded-[var(--radius-lg)] border border-border bg-surface p-6"
               >
-                <p className="font-[family-name:var(--font-syne)] text-sm font-bold tracking-[0.16em] text-accent">
+                <p className="font-[family-name:var(--font-syne)] text-sm font-bold tracking-[0.16em] text-primary">
                   {step.step}
                 </p>
                 <h3 className="mt-3 font-[family-name:var(--font-syne)] text-xl font-semibold text-ink">
@@ -245,14 +252,6 @@ export default async function HomePage({
                 </h3>
                 <p className="mt-1 text-sm text-muted">{inst.location}</p>
                 <p className="mt-3 flex-1 text-sm leading-relaxed text-muted">{inst.description}</p>
-                <a
-                  href={inst.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-link mt-5 inline-block text-sm"
-                >
-                  {dict.ui.enter} →
-                </a>
               </Reveal>
             </li>
           ))}

@@ -7,9 +7,11 @@ import { PageHero } from "@/components/layout/PageHero";
 import { Button } from "@/components/ui/Button";
 import { Section, SectionHeading } from "@/components/ui/Section";
 import { StatusBadge } from "@/components/ui/StatusBadge";
+import { ScreenshotFrame } from "@/components/visuals/ScreenshotFrame";
 import { es } from "@/content/es";
 import { getDict, locales } from "@/lib/i18n";
-import { getModule, getModuleSlugs } from "@/lib/modules";
+import { alternatesFor } from "@/lib/seo";
+import { getModule, getModuleImage, getModuleSlugs, isNewModule } from "@/lib/modules";
 
 type Props = { params: Promise<{ locale: string; slug: string }> };
 
@@ -23,7 +25,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale, slug } = await params;
   const mod = getModule(getDict(locale), slug);
   if (!mod) return {};
-  return { title: mod.name, description: mod.summary };
+  return {
+    title: mod.name,
+    description: mod.summary,
+    alternates: alternatesFor(locale, `/modulos/${slug}`),
+  };
 }
 
 export default async function ModulePage({ params }: Props) {
@@ -33,6 +39,7 @@ export default async function ModulePage({ params }: Props) {
   if (!mod) notFound();
 
   const related = dict.modules.filter((m) => m.slug !== mod.slug).slice(0, 3);
+  const image = getModuleImage(slug);
   const isMessenger = slug === "mensajeria";
 
   return (
@@ -45,6 +52,7 @@ export default async function ModulePage({ params }: Props) {
               status={mod.status}
               availableLabel={dict.ui.available}
               comingLabel={dict.ui.comingSoon}
+              newLabel={isNewModule(slug) ? dict.ui.newLabel : undefined}
             />
             <SectionHeading title={mod.name} description={mod.description} />
             <ul className="mt-8 space-y-3">
@@ -55,6 +63,14 @@ export default async function ModulePage({ params }: Props) {
                 </li>
               ))}
             </ul>
+            {image ? (
+              <ScreenshotFrame
+                src={image}
+                alt={mod.name}
+                caption={dict.ui.mockCaption}
+                className="mt-10"
+              />
+            ) : null}
             {isMessenger ? (
               <div className="mt-10 rounded-[var(--radius-lg)] border border-primary/25 bg-primary-soft/50 p-6">
                 <h3 className="font-[family-name:var(--font-syne)] text-xl font-semibold text-ink">

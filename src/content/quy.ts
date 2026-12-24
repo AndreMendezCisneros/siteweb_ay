@@ -1,21 +1,24 @@
+import { campaign } from "./campaign";
 import type { Dict } from "./es";
 
 export const quy: Dict = {
   locale: "quy",
+  season: campaign.quy,
   site: {
     name: "AsisAcademy",
-    tagline: "Yachay wasiykipaq kamachina plataformam",
+    tagline: "Academiaykipaq kamachina plataformam",
     description:
       "Asistencia, incidencias, carnets, reportes, tayta-mama portal wan mensajería hukllapi — rolman hina yaykuywan, huklla cheqaq willakuywan.",
     definition:
-      "AsisAcademyqa RYJEC-pa tecnología plataformanmi yachay wasikunata kamachinanpaq, digitalizaciónpaq.",
+      "AsisAcademyqa RYJEC-pa tecnología plataformanmi academiakunata kamachinanpaq, digitalizaciónpaq.",
     promise:
-      "Yachay wasipaq allin tecnología: huklla cheqaq willakuy, rolman hina yaykuywan.",
+      "Academiapaq allin tecnología: huklla cheqaq willakuy, rolman hina yaykuywan.",
     url: "https://asisacademy.com",
     ogLocale: "quy_PE",
     parentBrand: "RYJEC",
     emails: {
       contact: "contacto@ryjec.com",
+      form: "trabajoandre4@gmail.com",
     },
     phone: "+51 949 261 503",
     phones: ["+51 926 764 186", "+51 947 854 586", "+51 900 116 737"],
@@ -30,12 +33,12 @@ export const quy: Dict = {
     seeModules: "Módulokunata qaway",
     seePlans: "Planekunata qaway",
     howItWorks: "Imaynataq llamkan",
-    bandTitle: "¿AsisAcademyta yachay wasiykiman apamusunchik?",
+    bandTitle: "¿AsisAcademyta academiaykiman apamusunchik?",
     bandDescription:
       "Instalación, capacitacion wan carnets personalizadospi yanapasayki. 30 p'unchaw gratis pruebawan qallariy.",
   },
   announcement: {
-    text: "AsisAcademyta yachay wasiykiman churay · gratis prueba 30 p'unchaw",
+    text: "AsisAcademyta academiaykiman churay · gratis prueba 30 p'unchaw",
     cta: "Qillqay gratis prueba",
   },
   nav: [
@@ -43,7 +46,7 @@ export const quy: Dict = {
     { href: "/nosotros", label: "Ñuqanchik" },
     { href: "/plataforma", label: "Plataforma" },
     { href: "/como-funciona", label: "Imaynataq llamkan" },
-    { href: "/instituciones", label: "Yachay wasikuna" },
+    { href: "/instituciones", label: "Academiakuna" },
     { href: "/planes", label: "Planekuna" },
     { href: "/modulos", label: "Módulokuna" },
     { href: "/contacto", label: "Rimanakuy" },
@@ -54,13 +57,15 @@ export const quy: Dict = {
     closeMenu: "Menúta wichqay",
     available: "Kachkanña",
     comingSoon: "Hamunraq",
+    newLabel: "Musuq",
+    playVideo: "Videota qaway",
     knowMore: "Astawan qaway",
     seeModule: "Módulota qaway",
     enter: "Yaykuy",
     prev: "Ñawpaq",
     next: "Qatiq",
     byRyjec: "RYJEC-pa marcanmi",
-    mockCaption: "AsisAcademy panelpa cheqaq vista",
+    mockCaption: "Panelpa rikuynin, demostración datoswan",
     notFound: {
       code: "404",
       title: "Página mana tarisqa",
@@ -86,9 +91,9 @@ export const quy: Dict = {
       slug: "incidencias",
       name: "Incidencias",
       status: "available",
-      summary: "Rolman hina qillqay, yachay wasi tipokuna wan reincidencia qatikuy.",
+      summary: "Rolman hina qillqay, academia tipokuna wan reincidencia qatikuy.",
       description:
-        "Incidenciakunata qillqay qatikuy, yachay wasi tipokunawan. Direcciónpaq reincidencia patrónkunata rikuchin.",
+        "Incidenciakunata qillqay qatikuy, academia tipokunawan. Direcciónpaq reincidencia patrónkunata rikuchin.",
       benefits: [
         "Incidencia tipokuna configurables",
         "Rolman hina qatikuy",
@@ -112,9 +117,9 @@ export const quy: Dict = {
       slug: "carnets",
       name: "Carnets",
       status: "available",
-      summary: "Yachay wasi marcayuq credenciales, escaneanapaq listo.",
+      summary: "Academia marcayuq credenciales, escaneanapaq listo.",
       description:
-        "Institucional credenciales yachay wasi marcawan, punkupi escaneo flujoqpaq listo.",
+        "Institucional credenciales academia marcawan, punkupi escaneo flujoqpaq listo.",
       benefits: [
         "Sapa carnetpi institucional marca",
         "QR utaq código de barraspaq listo",
@@ -138,9 +143,9 @@ export const quy: Dict = {
       slug: "mensajeria",
       name: "Mensajería",
       status: "available",
-      summary: "Yachay wasi ↔ familiakuna sapallan aplicativowan.",
+      summary: "Academia ↔ familiakuna sapallan aplicativowan.",
       description:
-        "AsisAcademy aplicativo mensajería: yachay wasi familiakunawan rimanakuynin historialwan, claro roleswan.",
+        "AsisAcademy aplicativo mensajería: academia familiakunawan rimanakuynin historialwan, claro roleswan.",
       benefits: [
         "Comunicaciónpaq sapallan aplicativo",
         "Institucional historial",
@@ -148,22 +153,69 @@ export const quy: Dict = {
       ],
     },
     {
-      slug: "pagos",
-      name: "Pagos",
-      status: "coming-soon",
-      summary: "Pensiones cobro conceptokuna kamachiy.",
+      slug: "notas",
+      name: "Notas ranking",
+      status: "available",
+      summary: "Makiwan utaq Excelwan notas, semanal ranking, ciclopa promedion.",
       description:
-        "Hamuq módulo pensiones cobro conceptokunapaq. Manam kachkanraqchu, manam kunan funcional hina venderanchikchu.",
-      benefits: ["Pensiones conceptokuna", "Pagos qatikuy", "Administraciónpaq rikuy"],
+        "Notaskunata makiwan utaq Excelmanta churay, áreaman hina rankingta qaway, dirección aprobaptin semanata publicay.",
+      benefits: [
+        "Makiwan utaq Excelwan churay",
+        "Semanal ranking, promedio acumulado",
+        "Familiakunapaq appnipi publicasqa",
+      ],
     },
     {
-      slug: "notas",
-      name: "Notas",
-      status: "coming-soon",
-      summary: "Calificaciones académico consolidado.",
+      slug: "pagos",
+      name: "Pensiones pagokuna",
+      status: "available",
+      summary: "Pensiones, talleres, cobro conceptokuna kamachiy.",
       description:
-        "Hamuq módulo calificaciones académico consolidado. Hamunraq hina rikurin, mana disponible hina.",
-      benefits: ["Calificaciones", "Académico consolidado", "Rolman hina rikuy"],
+        "Pensionesta, tallereskunata, hukkuna cobro conceptokunata qillqay; pi pagasqanña, pi manaraq, chayta qaway.",
+      benefits: [
+        "Sapa yachakuqpa pagon",
+        "Pensiones, talleres, hukkuna conceptos",
+        "Familiakunaman willakuy",
+      ],
+    },
+    {
+      slug: "personal",
+      name: "Personalpa asistencian",
+      status: "available",
+      summary: "Llamkaqkunapa yaykuynin, lluqsiynin, horas extran, justificacionnin.",
+      description:
+        "Yachachiqkunapa, personalpa asistencianta apay: yaykuy, lluqsiy, chinkasqa tiempo, horas extra, justificaciones, reportes.",
+      benefits: [
+        "Equipopa yaykuynin lluqsiynin",
+        "Horas extra, chinkasqa tiempo",
+        "PDF, Excel reportes",
+      ],
+    },
+    {
+      slug: "citas",
+      name: "Tayta-mamawan citas",
+      status: "available",
+      summary: "Apoderadokunawan huñunakuyta programay, qatikuyta waqaychay.",
+      description:
+        "Sistemamanta apoderadokunawan citasta programay, sapa huñunakuypa registronta waqaychay.",
+      benefits: [
+        "Yachakuqwan tinkisqa citas",
+        "Huñunakuykunapa historialnin",
+        "Compromisokunata qatikuy",
+      ],
+    },
+    {
+      slug: "cartillas",
+      name: "Cartilla leeq",
+      status: "available",
+      summary: "Escaneasqa cartillakunata wichachiy, pichqa pasopi notasta chaskiy.",
+      description:
+        "Claveta churay, PDFta utaq fotokunata wichachiy, iskayrayachiqkunata qaway, loteta aprobay, resultadosta Notasman apachiy.",
+      benefits: [
+        "PDF, JPG, PNG chaskin",
+        "Cursoman áreaman hina puntaje",
+        "Sapa tapukuypa análisisnin, Excel",
+      ],
     },
     {
       slug: "matricula",
@@ -201,13 +253,13 @@ export const quy: Dict = {
   messengerApp: {
     title: "Familikunapaq app (Android)",
     description:
-      "Tayta-mamakuna AsisAcademy Messenger descargayta atinku celularninkupi instalaspa yachay wasi mensajekunata chaskinapaq apachinapaq.",
+      "Tayta-mamakuna AsisAcademy Messenger descargayta atinku celularninkupi instalaspa academia mensajekunata chaskinapaq apachinapaq.",
     button: "APK descargay",
     note: "Android archivo (.apk). Celular mana reqsisqa origen apps instalay permiso mañaptinqa kay instalaciónllapaq activay.",
     href: "/app/asisacademy_Messenger.apk",
     galleryTitle: "Appqa kayhina rikurin",
     galleryDescription:
-      "Mensajes, asistencia, incidencias wan apoderado perfil — celularpi, yachay wasi kaqlla willakuyninwan.",
+      "Mensajes, asistencia, incidencias wan apoderado perfil — celularpi, academia kaqlla willakuyninwan.",
     screens: [
       { src: "/images/app_mensajes.jpg", label: "Mensajes" },
       { src: "/images/app_asistencia.jpg", label: "Asistencias" },
@@ -235,7 +287,7 @@ export const quy: Dict = {
       name: "Institución A",
       location: "Ayacucho",
       status: "Producciónpi",
-      description: "AsisAcademywanña asistencia incidenciakunata kamachiq yachay wasi.",
+      description: "AsisAcademywanña asistencia incidenciakunata kamachiq academia.",
       href: "#",
     },
     {
@@ -243,7 +295,7 @@ export const quy: Dict = {
       name: "Institución B",
       location: "Ayacucho",
       status: "Producciónpi",
-      description: "AsisAcademywanña producciónpi llamkaq yachay wasi.",
+      description: "AsisAcademywanña producciónpi llamkaq academia.",
       href: "#",
     },
   ],
@@ -263,8 +315,8 @@ export const quy: Dict = {
     {
       slug: "gestion",
       name: "Gestión",
-      summary: "Sapa p'unchaw llamkay + hamuq administrativo módulos.",
-      features: ["Tukuy Académico", "Pagos (hamunraq)", "Notas (hamunraq)"],
+      summary: "Sapa p'unchaw llamkay, administraciónpas.",
+      features: ["Tukuy Académico", "Pensiones pagokuna", "Notas ranking", "Personal, tayta-mamawan citas", "Cartilla leeq"],
     },
     {
       slug: "integral",
@@ -277,7 +329,7 @@ export const quy: Dict = {
     {
       step: "01",
       title: "Jap'iy",
-      description: "Yachay wasita reqsinchik: punku, horarios, roles wan kunan imataq nanan.",
+      description: "Academiata reqsinchik: punku, horarios, roles wan kunan imataq nanan.",
     },
     {
       step: "02",
@@ -288,7 +340,7 @@ export const quy: Dict = {
       step: "03",
       title: "Niy",
       description:
-        "30 p'unchaw gratis pruebata huk huch'uy grupoqwan armanchik, yachay wasita mana sayachiychu.",
+        "30 p'unchaw gratis pruebata huk huch'uy grupoqwan armanchik, academiata mana sayachiychu.",
     },
     {
       step: "04",
@@ -305,14 +357,14 @@ export const quy: Dict = {
       step: "06",
       title: "Wiñachiy",
       description:
-        "Yachay wasi wiñaptin plataformaqa wiñanmi: pagos notasqa hamuqmi kachkanku.",
+        "Academia wiñaptin plataformaqa wiñanmi: pensiones, notas utaq personalpa asistencianta necesitaspayki yapanki.",
     },
   ],
   audiences: [
     {
       slug: "direccion",
       name: "Dirección / Admin",
-      summary: "Yachay wasita configura, indicadores, reportes wan reincidencia alertakunata qawan.",
+      summary: "Academiata configura, indicadores, reportes wan reincidencia alertakunata qawan.",
     },
     {
       slug: "docentes",
@@ -327,15 +379,15 @@ export const quy: Dict = {
   ],
   faq: [
     {
-      q: "¿Ima laya yachay wasipaqmi?",
-      a: "AsisAcademyqa punku control, incidencias wan familiakunawan comunicación necesitachkaq yachay wasikunapaqmi. Kunanqa Ayacucho-Huamanga colegiospi llamkan.",
+      q: "¿Ima laya academiapaqmi?",
+      a: "AsisAcademyqa punku control, incidencias wan familiakunawan comunicación necesitachkaq academiakunapaqmi. Kunanqa Ayacucho-Huamanga academiakunapi llamkan.",
     },
     {
       q: "¿Imaynataq gratis pruebataq llamkan?",
-      a: "30 p'unchaw huk huch'uy grupoqwan (grado/sección), instalación, capacitacion wan soporte. Comercial WhatsApp: 949 261 503.",
+      a: "30 p'unchaw huk huch'uy grupoqwan (aula utaq ciclo), instalación, capacitacion wan soporte. Comercial WhatsApp: 949 261 503.",
     },
     {
-      q: "¿Yachay wasi imataq necesitán qallarinanpaq?",
+      q: "¿Academia imataq necesitán qallarinanpaq?",
       a: "Punku personal, dirección responsable wan estudiante horarios datos. Ñuqanchik sistemata carnetkunata configuranchik.",
     },
     {
@@ -344,34 +396,36 @@ export const quy: Dict = {
     },
     {
       q: "¿Pagos notaswanmi?",
-      a: "Manaraq kachkankuchu. Catálogopi hamuq hina rikurinku. Manam kunan funcional hina venderanchikchu.",
+      a: "Arí. Pensiones pagokuna, notas ranking, personalpa asistencian, tayta-mamawan citas kachkanña. Qallariymanta utaq qhepaman yapayta atinki.",
     },
     {
       q: "¿Ima módulokuna qatimuq?",
-      a: "Pagos, notas, matrícula, yachakuqkuna, yachachiqkuna, aulas horarios — Hamunraq nisqa.",
+      a: "Matrícula, yachakuqkuna, yachachiqkuna, aulas horarios. Hamunraq nisqa kachkanku.",
     },
   ],
   productVisuals: {
     galleryEyebrow: "Producto",
     galleryTitle: "AsisAcademyqa ukhunpi kayhina rikurin",
     galleryDescription:
-      "Cheqaq pantallakuna: inicio, asistencia, incidencias, padrón, catálogo, reportes, administración wan tayta-mama portal.",
+      "Sistemapa pantallankuna demostración utaq anonimizasqa datoswan: asistencia, notas, reportes, incidencias, hukkunapas.",
     galleryCaption: "Instituciónman hina personalizable interfaz",
     heroAlt: "AsisAcademy inicio panel",
     screens: [
       { key: "inicio", label: "Inicio / dashboard" },
       { key: "asistencia", label: "Llegadas control" },
+      { key: "notas", label: "Notas ranking" },
+      { key: "cartillas-clave", label: "Kutichiykunapa claven" },
+      { key: "cartillas-resultados", label: "Cartillakunapa resultadon" },
       { key: "tutor", label: "Punkupi escaneo" },
       { key: "incidencia", label: "Incidencias lista" },
       { key: "estudiantes", label: "Yachakuqkuna padrón" },
       { key: "catalogo", label: "Faltas catálogo" },
       { key: "reportes", label: "Reportes" },
       { key: "administrador", label: "Configuración" },
-      { key: "portal", label: "Tayta-mama portal" },
     ],
-    carnetTitle: "Yachay wasi marcayuq carnets",
+    carnetTitle: "Academia marcayuq carnets",
     carnetDescription:
-      "Escaneanapaq listo credenciales diseñanchik: tipografía, colores wan detalles institucional identidadman. Sapa colegioqa huklla rikurin, punku flujo mana p'akispapas.",
+      "Escaneanapaq listo credenciales diseñanchik: tipografía, colores wan detalles institucional identidadman. Sapa academiaqa huklla rikurin, punku flujo mana p'akispapas.",
     carnetAlt: "AsisAcademy carnet ejemplo",
     carnetPoints: [
       "Institucional logo colores carnetpi",
@@ -382,34 +436,40 @@ export const quy: Dict = {
   },
   personalization: {
     eyebrow: "Personalización",
-    title: "Yachay wasiyki, sapallan visual identidadwan",
+    title: "Academiayki, sapallan visual identidadwan",
     description:
       "AsisAcademyqa manam huklla uyata forzanchu. Colores, logo, carnets wan pantallakunata instituciónman adaptanchik: plataformaqa ñawpaq p'unchawmantaraq qampa hina.",
     features: [
       "Institucional paleta botones, menú wan UI acentospi.",
-      "Yachay wasi logo carnets, encabezados wan familiar portalpi.",
+      "Academia logo carnets, encabezados wan familiar portalpi.",
       "Llegada/salida horarios nivelman hina configurables.",
       "Faltas catálogo severidad direcciónwan definido.",
     ],
     examplesTitle: "Institucional look ejemplos",
     examples: [
       {
-        name: "Colegio Verde Andes",
+        name: "Academia Verde Andes",
         vibe: "Institucional verdes menú botonespi; sapallan escudoyuq carnet.",
         accent: "#15803d",
       },
       {
-        name: "Instituto Horizonte",
+        name: "Academia Horizonte",
         vibe: "Navy sidebar wan celeste progreso; kaqlla identidadyuq portal.",
         accent: "#1d4ed8",
       },
       {
-        name: "Liceo Aurora",
+        name: "Academia Aurora",
         vibe: "AsisAcademy morado + tecnológico celeste; gradiente carnets.",
         accent: "#5b21e6",
       },
     ],
     note: "Kay sutikunaqa visual personalización ejemplosllam. Manam sitioq producción institucionesmanta aswan clientekunachu.",
+  },
+  newModules: {
+    eyebrow: "Musuq kaqkuna",
+    title: "Musuq módulokuna",
+    description: "Planniykiman yapayta atinkiña. Kuska qallarichiy utaq aswan necesitasqaykiwan qallariy.",
+    imageCaption: "Semanal notas, demostración datoswan",
   },
   home: {
     heroEyebrow: "AsisAcademy · RYJEC",
@@ -428,16 +488,16 @@ export const quy: Dict = {
     withItems: [
       "Punkupi escaneo wan direcciónpaq indicadores chaylla p'unchaw.",
       "Autorizasqa portal wan sapallan aplicativo mensajería familiakunapaq.",
-      "Huklla cheqaq willakuy, pagos notaswan wiñananpaq listo (hamuq).",
+      "Huklla cheqaq willakuy, kunanqa pensiones, notas, personalpas kaypi.",
     ],
     modulesEyebrow: "Módulokuna",
     modulesTitle: "Kunanña llamkachiyta atinki",
     modulesDescription:
-      "Soqta módulo producciónpi. Hukkunaqa hamunraq hina rikurinku — manam listo hina venderanchikchu.",
+      "Punkumanta notaskama, pensioneskama. Ruwakuchkaqraqqa sapaqpi rikurin, hamunraq nisqa.",
     methodEyebrow: "Imaynataq llamkan",
     methodTitle: "Sapa etapatapi ima kan",
     methodDescription:
-      "Soqta etapa. Unay tiempo relación: gratis pruebamanta yachay wasiwan wiñaq plataformakama.",
+      "Soqta etapa. Unay tiempo relación: gratis pruebamanta academiawan wiñaq plataformakama.",
     audiencesEyebrow: "Uyariqkuna",
     audiencesTitle: "Pipaqmi AsisAcademy",
     audiencesDescription:
@@ -447,16 +507,16 @@ export const quy: Dict = {
     roadmapDescription:
       "Kay módulokuna manaraq kachkankuchu. Manam kunan funcional hina venderankuchu.",
     institutionsEyebrow: "AsisAcademytaña llamkachinku",
-    institutionsTitle: "Producciónpi yachay wasikuna",
+    institutionsTitle: "Producciónpi academiakuna",
     institutionsDescription:
-      "Asistencia incidenciakunata plataformawanña kamachiq colegios.",
+      "Asistencia incidenciakunata plataformawanña kamachiq academiakuna.",
     plansEyebrow: "Planekuna",
     plansTitle: "Alcanceta akllay, mana inventasqa preciota",
     plansDescription:
       "Tawa nivel configurables. Mana publicasqa tarifas: gratis pruebata tapukuy, propuestata armanaykipaq.",
     faqEyebrow: "FAQ",
     faqTitle: "Sapa kuti tapukuykuna",
-    valueTitle: "Yachay wasipaq allin tecnología, RYJEC-pa ruwasqan",
+    valueTitle: "Academiapaq allin tecnología, RYJEC-pa ruwasqan",
     valuePoints: [
       {
         title: "Huklla cheqaq willakuy",
@@ -467,8 +527,8 @@ export const quy: Dict = {
         text: "Sapa perfilqa paypaq kaqllata qawan. Willakuyqa kaqllam; permisoqa manam.",
       },
       {
-        title: "Yachay wasiwan wiñan",
-        text: "Kunan soqta módulo producciónpi. Pagos notasqa hamuq nisqa, mana vendido nisqa.",
+        title: "Academiawan wiñan",
+        text: "Asistenciawan qallariy, hinaspa pensiones, notas, personal utaq citasta necesitaspayki yapay.",
       },
     ],
   },
@@ -476,11 +536,11 @@ export const quy: Dict = {
     plataforma: {
       metaTitle: "Plataforma",
       metaDescription:
-        "AsisAcademy: yachay wasipa operativo base — asistencia, incidencias, carnets, portal wan mensajería.",
+        "AsisAcademy: academiapa operativo base — asistencia, incidencias, carnets, portal wan mensajería.",
       heroEyebrow: "Plataforma",
       heroTitle: "Manam asistencia controlllamchu",
       heroDescription:
-        "Yachay wasipa operativo basenmi: escaneo, incidencias historial, indicadores, credenciales, familiar portal wan sapallan aplicativo mensajería.",
+        "Academiapa operativo basenmi: escaneo, incidencias historial, indicadores, credenciales, familiar portal wan sapallan aplicativo mensajería.",
     },
     modulos: {
       metaTitle: "Módulokuna",
@@ -494,19 +554,19 @@ export const quy: Dict = {
     },
     comoFunciona: {
       metaTitle: "Imaynataq llamkan",
-      metaDescription: "AsisAcademy implementación: gratis pruebamanta yachay wasi wiñaykama.",
+      metaDescription: "AsisAcademy implementación: gratis pruebamanta academia wiñaykama.",
       heroEyebrow: "Imaynataq llamkan",
       heroTitle: "Pilotomanta wiñaq plataformakama",
       heroDescription:
-        "AsisAcademyta yachay wasi llamkayta mana sayachiychu churanapaq claro procesowan llamkanchik.",
+        "AsisAcademyta academia llamkayta mana sayachiychu churanapaq claro procesowan llamkanchik.",
     },
     instituciones: {
-      metaTitle: "Yachay wasikuna",
-      metaDescription: "AsisAcademyta producciónpiña llamkachiq yachay wasikuna.",
-      heroEyebrow: "Yachay wasikuna",
-      heroTitle: "AsisAcademypi confiaq yachay wasikuna",
+      metaTitle: "Academiakuna",
+      metaDescription: "AsisAcademyta producciónpiña llamkachiq academiakuna.",
+      heroEyebrow: "Academiakuna",
+      heroTitle: "AsisAcademypi confiaq academiakuna",
       heroDescription:
-        "Ayacucho-Huamanga colegios asistencia incidenciakunata plataformawanña kamachinku.",
+        "Ayacucho-Huamanga academiakuna asistencia incidenciakunata plataformawanña kamachinku.",
     },
     planes: {
       metaTitle: "Planekuna",
@@ -514,14 +574,14 @@ export const quy: Dict = {
       heroEyebrow: "Planekuna",
       heroTitle: "Alcanceta akllay",
       heroDescription:
-        "Tawa nivel. Gratis pruebata tapukuy, yachay wasiykiman hina propuestata armanchik.",
+        "Tawa nivel. Gratis pruebata tapukuy, academiaykiman hina propuestata armanchik.",
       note: "Manam tarifakunata publicanchikchu. Sapa propuestaqa cheqaq contextoykiwanmi definikun.",
     },
     nosotros: {
       metaTitle: "Ñuqanchik",
       metaDescription: "AsisAcademyqa Ayacuchopi paqarisqa RYJEC marca.",
       heroEyebrow: "Ñuqanchik",
-      heroTitle: "Yachay wasipaq allin tecnología, RYJEC-pa ruwasqan",
+      heroTitle: "Academiapaq allin tecnología, RYJEC-pa ruwasqan",
       heroDescription:
         "AsisAcademyqa Ayacuchopi paqarin planillakunata improvisado chatkunata reemplazanapaq: huklla cheqaq willakuy, rolman hina yaykuywan.",
       teamTitle: "RYJEC equipo",
@@ -534,14 +594,14 @@ export const quy: Dict = {
       heroEyebrow: "Rimanakuy",
       heroTitle: "Gratis pruebaykita mañakuy",
       heroDescription:
-        "Yachay wasiykimanta willawayku. WhatsApp utaq correowan 30 p'unchaw pilotomanta claro kutichisayki.",
+        "Academiaykimanta willawayku. WhatsApp utaq correowan 30 p'unchaw pilotomanta claro kutichisayki.",
       formTitle: "Mañakuy formulario",
       formDescription: "Datokunata hunt'achiy utaq WhatsAppwan qillqawayku.",
       whatsappLabel: "Comercial WhatsApp",
       phonesTitle: "Teléfonos",
       afterTitle: "Qatiqpi ima kan",
       afterSteps: [
-        { title: "Jap'inchik.", text: "Yachay wasiykipa contextota ñawinchayku." },
+        { title: "Jap'inchik.", text: "Academiaykipa contextota ñawinchayku." },
         { title: "Kutichinchik.", text: "Pilotoq qatiq pasokunawan qillqasayki." },
         { title: "Niychik.", text: "Encaje kaptinqa 30 p'unchaw gratis pruebata armanchik." },
       ],
@@ -559,7 +619,7 @@ export const quy: Dict = {
         },
         {
           heading: "Datos",
-          body: "Suti, correo, teléfono, yachay wasi wan consultaykipa contenido.",
+          body: "Suti, correo, teléfono, academia wan consultaykipa contenido.",
         },
         {
           heading: "Finalidad",
@@ -622,28 +682,29 @@ export const quy: Dict = {
   form: {
     name: "Suti",
     email: "Correo",
-    school: "Yachay wasi",
+    school: "Academia",
     phone: "Teléfono (munanki chayqa)",
-    need: "Yachay wasiykimanta willawayku",
+    need: "Academiaykimanta willawayku",
     needPlaceholder: "Approximate size, punku, imataq allichayta munanki…",
     sending: "Apachichkan…",
     errors: {
       name: "Sutiykita qillqay.",
       email: "Correoykita qillqay.",
       emailInvalid: "Allin correota qillqay.",
-      school: "Yachay wasi sutinta qillqay.",
+      school: "Academia sutinta qillqay.",
       need: "Astawan willawayku.",
       generic: "Sasachakuy karqa. WhatsApp 949 261 503-man qillqawayku.",
     },
     success: {
-      title: "Mañakuy qillqasqa",
-      body: "Gratis prueba mañakuyniykita chaskirqaniku. Qatiq pasoqmanta claro kutichisayki.",
-      another: "Huk mañakuyta apachiy",
-      openEmail: "Correoykipi kichay",
+      title: "Huk pasolla faltan: mensajeykita apachimuwayku",
+      body: "Mensajeykiqa listoña, qillqasqayki datoswan. Imaynata apachiyta akllay, chaynallataq kutichisaykiku.",
+      openWhatsapp: "WhatsAppwan apachiy",
+      openEmail: "Correowan apachiy",
+      another: "Formularioman kutiy",
     },
   },
   footer: {
-    tagline: "Escolar gestión plataforma. RYJEC-pa marcanmi.",
+    tagline: "Academiakunapaq gestión plataforma. RYJEC-pa marcanmi.",
     product: "Producto",
     company: "Empresa",
     legal: "Legal",
@@ -656,6 +717,6 @@ export const quy: Dict = {
   whatsappFloat: {
     label: "WhatsAppwan gratis pruebata mañakuy",
     message:
-      "Napaykullayki AsisAcademy, yachay wasiypaq 30 p'unchaw gratis pruebata mañakuyta munani.",
+      "Napaykullayki AsisAcademy, academiaypaq 30 p'unchaw gratis pruebata mañakuyta munani.",
   },
 };

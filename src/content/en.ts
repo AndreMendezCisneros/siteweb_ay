@@ -1,20 +1,23 @@
+import { campaign } from "./campaign";
 import type { Dict } from "./es";
 
 export const en: Dict = {
   locale: "en",
+  season: campaign.en,
   site: {
     name: "AsisAcademy",
-    tagline: "A platform to manage and connect your school",
+    tagline: "A platform to manage and connect your academy",
     description:
       "Centralize attendance, incidents, ID cards, reports, family portal and messaging — with role-based access and a single source of truth.",
     definition:
-      "AsisAcademy is a RYJEC technology platform for managing and digitizing educational institutions.",
-    promise: "Useful technology for schools: one source of truth, with role-based access.",
+      "AsisAcademy is a RYJEC technology platform for managing and digitizing exam-prep academies.",
+    promise: "Useful technology for academies: one source of truth, with role-based access.",
     url: "https://asisacademy.com",
     ogLocale: "en_US",
     parentBrand: "RYJEC",
     emails: {
       contact: "contacto@ryjec.com",
+      form: "trabajoandre4@gmail.com",
     },
     phone: "+51 949 261 503",
     phones: ["+51 926 764 186", "+51 947 854 586", "+51 900 116 737"],
@@ -29,12 +32,12 @@ export const en: Dict = {
     seeModules: "See modules",
     seePlans: "See plans",
     howItWorks: "How it works",
-    bandTitle: "Shall we bring AsisAcademy to your school?",
+    bandTitle: "Shall we bring AsisAcademy to your academy?",
     bandDescription:
       "We support installation, training and branded ID cards. Start with a free 30-day trial.",
   },
   announcement: {
-    text: "Implement AsisAcademy in your school · free 30-day trial",
+    text: "Implement AsisAcademy in your academy · free 30-day trial",
     cta: "Request free trial",
   },
   nav: [
@@ -53,13 +56,15 @@ export const en: Dict = {
     closeMenu: "Close menu",
     available: "Available",
     comingSoon: "Coming soon",
+    newLabel: "New",
+    playVideo: "Play video",
     knowMore: "Learn more",
     seeModule: "View module",
     enter: "Enter",
     prev: "Previous",
     next: "Next",
     byRyjec: "A brand by RYJEC",
-    mockCaption: "Live AsisAcademy panel view",
+    mockCaption: "Panel view, with demo data",
     notFound: {
       code: "404",
       title: "Page not found",
@@ -87,7 +92,7 @@ export const en: Dict = {
       status: "available",
       summary: "Role-based logging, institutional types and recurrence tracking.",
       description:
-        "Log and track incidents with school-defined types. Includes recurrence patterns for leadership.",
+        "Log and track incidents with academy-defined types. Includes recurrence patterns for leadership.",
       benefits: [
         "Configurable incident types",
         "Role-based follow-up",
@@ -111,9 +116,9 @@ export const en: Dict = {
       slug: "carnets",
       name: "ID cards",
       status: "available",
-      summary: "Credentials with the school brand, ready to scan.",
+      summary: "Credentials with the academy brand, ready to scan.",
       description:
-        "Institutional credentials customized with the school brand, ready for the gate scanning flow.",
+        "Institutional credentials customized with the academy brand, ready for the gate scanning flow.",
       benefits: [
         "Institutional brand on every card",
         "Ready for QR or barcode",
@@ -137,9 +142,9 @@ export const en: Dict = {
       slug: "mensajeria",
       name: "Messaging",
       status: "available",
-      summary: "School ↔ family communication with a dedicated app.",
+      summary: "Academy ↔ family communication with a dedicated app.",
       description:
-        "Messaging in the AsisAcademy app so school and families communicate with clear history and roles.",
+        "Messaging in the AsisAcademy app so academy and families communicate with clear history and roles.",
       benefits: [
         "Dedicated communication app",
         "Institutional history",
@@ -147,22 +152,69 @@ export const en: Dict = {
       ],
     },
     {
-      slug: "pagos",
-      name: "Payments",
-      status: "coming-soon",
-      summary: "Tuition and billing concepts.",
+      slug: "notas",
+      name: "Grades and ranking",
+      status: "available",
+      summary: "Grades by hand or from Excel, weekly ranking and term average.",
       description:
-        "Future module for tuition and billing. Not available and not sold as functional today.",
-      benefits: ["Tuition and concepts", "Payment tracking", "Visibility for admin"],
+        "Enter grades by hand or from Excel, sort the ranking by area and publish the week once leadership approves it.",
+      benefits: [
+        "Manual or Excel entry",
+        "Weekly ranking and running average",
+        "Published to families in the app",
+      ],
     },
     {
-      slug: "notas",
-      name: "Grades",
-      status: "coming-soon",
-      summary: "Grades and academic consolidation.",
+      slug: "pagos",
+      name: "Tuition and payments",
+      status: "available",
+      summary: "Track tuition, workshops and other charges.",
       description:
-        "Future grades module. Shown as coming soon, not as available.",
-      benefits: ["Grades", "Academic consolidation", "Role-based visibility"],
+        "Record tuition, workshops and other charges, and see who is up to date and who has payments pending.",
+      benefits: [
+        "Payment status per student",
+        "Tuition, workshops and other charges",
+        "Notices to families",
+      ],
+    },
+    {
+      slug: "personal",
+      name: "Staff attendance",
+      status: "available",
+      summary: "Staff arrivals, departures, overtime and justifications.",
+      description:
+        "Track teachers and staff: arrivals, departures, lost time, overtime, justifications and reports.",
+      benefits: [
+        "Staff arrivals and departures",
+        "Overtime and lost time",
+        "PDF and Excel reports",
+      ],
+    },
+    {
+      slug: "citas",
+      name: "Parent meetings",
+      status: "available",
+      summary: "Schedule meetings with guardians and keep the follow-up.",
+      description:
+        "Schedule meetings with guardians from the system and keep a record of each one.",
+      benefits: [
+        "Meetings linked to the student",
+        "Meeting history",
+        "Follow-up on commitments",
+      ],
+    },
+    {
+      slug: "cartillas",
+      name: "Answer sheet reader",
+      status: "available",
+      summary: "Upload scanned answer sheets and get grades in five steps.",
+      description:
+        "Set the answer key, upload the PDF or photos, review the unclear sheets, approve the batch and send the results to Grades.",
+      benefits: [
+        "Accepts PDF, JPG and PNG",
+        "Scoring by course and area",
+        "Per-question analysis and Excel download",
+      ],
     },
     {
       slug: "matricula",
@@ -200,13 +252,13 @@ export const en: Dict = {
   messengerApp: {
     title: "App for families (Android)",
     description:
-      "Parents can download AsisAcademy Messenger and install it on their phone to receive and send school messages.",
+      "Parents can download AsisAcademy Messenger and install it on their phone to receive and send academy messages.",
     button: "Download APK",
     note: "Android file (.apk). If the phone asks for permission to install apps from unknown sources, enable it only for this install.",
     href: "/app/asisacademy_Messenger.apk",
     galleryTitle: "This is how the app looks",
     galleryDescription:
-      "Messages, attendance, incidents and guardian profile — on the phone, with the same school information.",
+      "Messages, attendance, incidents and guardian profile — on the phone, with the same academy information.",
     screens: [
       { src: "/images/app_mensajes.jpg", label: "Messages" },
       { src: "/images/app_asistencia.jpg", label: "Attendance" },
@@ -262,8 +314,8 @@ export const en: Dict = {
     {
       slug: "gestion",
       name: "Management",
-      summary: "Daily operations + future admin modules.",
-      features: ["Everything in Academic", "Payments (coming soon)", "Grades (coming soon)"],
+      summary: "Daily operations and administration.",
+      features: ["Everything in Academic", "Tuition and payments", "Grades and ranking", "Staff and parent meetings", "Answer sheet reader"],
     },
     {
       slug: "integral",
@@ -290,7 +342,7 @@ export const en: Dict = {
     {
       step: "03",
       title: "Propose",
-      description: "We set up a free 30-day trial with a small group, without stopping the school.",
+      description: "We set up a free 30-day trial with a small group, without stopping the academy.",
     },
     {
       step: "04",
@@ -306,14 +358,14 @@ export const en: Dict = {
       step: "06",
       title: "Evolve",
       description:
-        "When the school grows, the platform can grow too: payments and grades remain upcoming.",
+        "When the academy grows, the platform can grow too: add tuition, grades or staff attendance when you need them.",
     },
   ],
   audiences: [
     {
       slug: "direccion",
       name: "Leadership / Admin",
-      summary: "Configure the school, see indicators, reports and recurrence alerts.",
+      summary: "Configure the academy, see indicators, reports and recurrence alerts.",
     },
     {
       slug: "docentes",
@@ -328,15 +380,15 @@ export const en: Dict = {
   ],
   faq: [
     {
-      q: "What kind of school is it for?",
-      a: "AsisAcademy is for educational institutions that need gate control, incidents and family communication. It currently operates in schools in Ayacucho-Huamanga.",
+      q: "What kind of academy is it for?",
+      a: "AsisAcademy is for exam-prep academies that need gate control, incidents and family communication. It currently operates in academies in Ayacucho-Huamanga.",
     },
     {
       q: "How does the free trial work?",
       a: "30 days with a small group (grade/section), installation, training and support. Commercial WhatsApp: 949 261 503.",
     },
     {
-      q: "What does the school need to start?",
+      q: "What does the academy need to start?",
       a: "Gate staff, a leadership contact and basic student and schedule data. We configure the system and ID cards.",
     },
     {
@@ -345,34 +397,36 @@ export const en: Dict = {
     },
     {
       q: "Does it include payments and grades?",
-      a: "Not yet. They appear as upcoming in the catalog. We do not sell them as functional today.",
+      a: "Yes. Tuition and payments, grades and ranking, staff attendance and parent meetings are available now. Include them from the start or add them later.",
     },
     {
       q: "Which modules come later?",
-      a: "Payments, grades, enrollment, students, teachers, classrooms and schedules — marked Coming soon.",
+      a: "Enrollment, students, teachers, classrooms and schedules. They are marked Coming soon.",
     },
   ],
   productVisuals: {
     galleryEyebrow: "Product",
     galleryTitle: "This is AsisAcademy inside",
     galleryDescription:
-      "Real screens: home, attendance, incidents, student registry, catalogs, reports, admin and parent portal.",
-    galleryCaption: "Interface customizable per school",
+      "System screens with demo or anonymized data: attendance, grades, reports, incidents and more.",
+    galleryCaption: "Interface customizable per academy",
     heroAlt: "AsisAcademy home dashboard",
     screens: [
       { key: "inicio", label: "Home / dashboard" },
       { key: "asistencia", label: "Arrival control" },
+      { key: "notas", label: "Grades and ranking" },
+      { key: "cartillas-clave", label: "Answer key" },
+      { key: "cartillas-resultados", label: "Answer sheet results" },
       { key: "tutor", label: "Gate scanning" },
       { key: "incidencia", label: "Incident list" },
       { key: "estudiantes", label: "Student registry" },
       { key: "catalogo", label: "Fault catalog" },
       { key: "reportes", label: "Reports" },
       { key: "administrador", label: "Settings" },
-      { key: "portal", label: "Parent portal" },
     ],
-    carnetTitle: "ID cards with your school brand",
+    carnetTitle: "ID cards with your academy brand",
     carnetDescription:
-      "We design scan-ready credentials with typography, colors and details aligned to your institutional identity. Each school looks distinct without breaking the gate flow.",
+      "We design scan-ready credentials with typography, colors and details aligned to your institutional identity. Each academy looks distinct without breaking the gate flow.",
     carnetAlt: "AsisAcademy student ID card example",
     carnetPoints: [
       "Institutional logo and colors on the card",
@@ -383,34 +437,40 @@ export const en: Dict = {
   },
   personalization: {
     eyebrow: "Personalization",
-    title: "Your school, with its own visual identity",
+    title: "Your academy, with its own visual identity",
     description:
       "AsisAcademy does not force a single look. We adapt colors, logo, ID cards and screens to the institution: the platform feels yours from day one.",
     features: [
       "Institutional palette on buttons, menu and UI accents.",
-      "School logo on ID cards, headers and the family portal.",
+      "Academy logo on ID cards, headers and the family portal.",
       "Configurable arrival/exit times and limits by level.",
       "Fault catalog and severity defined with leadership.",
     ],
     examplesTitle: "Illustrative institutional looks",
     examples: [
       {
-        name: "Colegio Verde Andes",
+        name: "Academia Verde Andes",
         vibe: "Institutional greens on menu and buttons; ID card with own crest and calm typography.",
         accent: "#15803d",
       },
       {
-        name: "Instituto Horizonte",
+        name: "Academia Horizonte",
         vibe: "Navy sidebar and cyan progress; parent portal with the same identity.",
         accent: "#1d4ed8",
       },
       {
-        name: "Liceo Aurora",
+        name: "Academia Aurora",
         vibe: "AsisAcademy purple + tech cyan; ID cards with brand gradient and circular photo.",
         accent: "#5b21e6",
       },
     ],
     note: "Names above are illustrative personalization examples. They are not additional production clients beyond the institutions listed on this site.",
+  },
+  newModules: {
+    eyebrow: "What's new",
+    title: "New modules",
+    description: "You can add them to your plan now. Turn them on together or start with the most urgent one.",
+    imageCaption: "Weekly grades, with demo data",
   },
   home: {
     heroEyebrow: "AsisAcademy · RYJEC",
@@ -429,16 +489,16 @@ export const en: Dict = {
     withItems: [
       "Gate scanning and indicators for leadership the same day.",
       "Authorized portal and messaging in a dedicated app for families.",
-      "A single source of truth, ready to grow with payments and grades (upcoming).",
+      "A single source of truth, which now also covers tuition, grades and staff.",
     ],
     modulesEyebrow: "Modules",
     modulesTitle: "What you can use today",
     modulesDescription:
-      "Six modules in production. Everything else is marked coming soon — we do not sell it as ready.",
+      "From the gate to grades and tuition. Anything still in development is listed separately as coming soon.",
     methodEyebrow: "How it works",
     methodTitle: "What each stage involves",
     methodDescription:
-      "Six stages. A long-term relationship: from the free trial to a platform that can grow with the school.",
+      "Six stages. A long-term relationship: from the free trial to a platform that can grow with the academy.",
     audiencesEyebrow: "Audiences",
     audiencesTitle: "Who AsisAcademy is for",
     audiencesDescription: "Each profile sees what they need. The information is the same; access is not.",
@@ -448,14 +508,14 @@ export const en: Dict = {
     institutionsEyebrow: "Already using AsisAcademy",
     institutionsTitle: "Institutions in production",
     institutionsDescription:
-      "Schools already managing attendance and incidents with the platform.",
+      "Academies already managing attendance and incidents with the platform.",
     plansEyebrow: "Plans",
     plansTitle: "Choose the scope, not an invented price",
     plansDescription:
       "Four configurable levels. No published rates: request the free trial and we build the proposal.",
     faqEyebrow: "FAQ",
     faqTitle: "Frequently asked questions",
-    valueTitle: "Useful technology for schools, built by RYJEC",
+    valueTitle: "Useful technology for academies, built by RYJEC",
     valuePoints: [
       {
         title: "One source of truth",
@@ -466,8 +526,8 @@ export const en: Dict = {
         text: "Each profile sees what they should. The information is the same; the permission is not.",
       },
       {
-        title: "Grows with the school",
-        text: "Six modules in production today. Payments and grades are marked upcoming, not sold.",
+        title: "Grows with the academy",
+        text: "Start with attendance and add tuition, grades, staff or parent meetings when you need them.",
       },
     ],
   },
@@ -475,11 +535,11 @@ export const en: Dict = {
     plataforma: {
       metaTitle: "Platform",
       metaDescription:
-        "AsisAcademy: the school's operational base with attendance, incidents, ID cards, portal and messaging.",
+        "AsisAcademy: the academy's operational base with attendance, incidents, ID cards, portal and messaging.",
       heroEyebrow: "Platform",
       heroTitle: "Not just attendance control",
       heroDescription:
-        "It is the school's operational base: scanning, incident history, indicators, credentials, family portal and messaging in a dedicated app.",
+        "It is the academy's operational base: scanning, incident history, indicators, credentials, family portal and messaging in a dedicated app.",
     },
     modulos: {
       metaTitle: "Modules",
@@ -493,11 +553,11 @@ export const en: Dict = {
     },
     comoFunciona: {
       metaTitle: "How it works",
-      metaDescription: "AsisAcademy rollout: from free trial to school evolution.",
+      metaDescription: "AsisAcademy rollout: from free trial to academy evolution.",
       heroEyebrow: "How it works",
       heroTitle: "From pilot to a platform that grows",
       heroDescription:
-        "We work with a clear process to implement AsisAcademy without stopping school operations.",
+        "We work with a clear process to implement AsisAcademy without stopping academy operations.",
     },
     instituciones: {
       metaTitle: "Institutions",
@@ -505,7 +565,7 @@ export const en: Dict = {
       heroEyebrow: "Institutions",
       heroTitle: "Institutions that trust AsisAcademy",
       heroDescription:
-        "Schools in Ayacucho-Huamanga already managing attendance and incidents with the platform.",
+        "Academies in Ayacucho-Huamanga already managing attendance and incidents with the platform.",
     },
     planes: {
       metaTitle: "Plans",
@@ -513,14 +573,14 @@ export const en: Dict = {
       heroEyebrow: "Plans",
       heroTitle: "Choose the scope",
       heroDescription:
-        "Four levels. Request the free trial and we build the proposal for your school.",
+        "Four levels. Request the free trial and we build the proposal for your academy.",
       note: "We do not publish rates. Each proposal is defined from your real context.",
     },
     nosotros: {
       metaTitle: "About us",
       metaDescription: "AsisAcademy is a RYJEC brand born in Ayacucho.",
       heroEyebrow: "About us",
-      heroTitle: "Useful technology for schools, built by RYJEC",
+      heroTitle: "Useful technology for academies, built by RYJEC",
       heroDescription:
         "AsisAcademy was born in Ayacucho to replace spreadsheets and improvised chats: one source of truth, with role-based access.",
       teamTitle: "RYJEC team",
@@ -533,14 +593,14 @@ export const en: Dict = {
       heroEyebrow: "Contact",
       heroTitle: "Request your free trial",
       heroDescription:
-        "Tell us about your school. We reply by WhatsApp or email with clarity about the 30-day pilot.",
+        "Tell us about your academy. We reply by WhatsApp or email with clarity about the 30-day pilot.",
       formTitle: "Request form",
       formDescription: "Fill in the details or write to us on WhatsApp.",
       whatsappLabel: "Commercial WhatsApp",
       phonesTitle: "Phone numbers",
       afterTitle: "What happens next",
       afterSteps: [
-        { title: "We understand.", text: "We read your school context." },
+        { title: "We understand.", text: "We read your academy context." },
         { title: "We respond.", text: "We write back with next steps for the pilot." },
         { title: "We propose.", text: "If there is a fit, we set up the free 30-day trial." },
       ],
@@ -558,7 +618,7 @@ export const en: Dict = {
         },
         {
           heading: "Data",
-          body: "Name, email, phone, school and the content of your inquiry.",
+          body: "Name, email, phone, academy and the content of your inquiry.",
         },
         {
           heading: "Purpose",
@@ -621,28 +681,29 @@ export const en: Dict = {
   form: {
     name: "Name",
     email: "Email",
-    school: "School",
+    school: "Academy",
     phone: "Phone (optional)",
-    need: "Tell us about your school",
+    need: "Tell us about your academy",
     needPlaceholder: "Approximate size, gate, what you want to improve…",
     sending: "Sending…",
     errors: {
       name: "Enter your name.",
       email: "Enter your email.",
       emailInvalid: "Enter a valid email.",
-      school: "Enter the school name.",
+      school: "Enter the academy name.",
       need: "Tell us a bit more.",
       generic: "Something went wrong. Write to us on WhatsApp at 949 261 503.",
     },
     success: {
-      title: "Request received",
-      body: "We received your free trial request. We will reply with clarity about the next step.",
-      another: "Send another request",
-      openEmail: "Open in your email",
+      title: "One step left: send us your message",
+      body: "Your message is ready with the details you entered. Choose how to send it and we will reply the same way.",
+      openWhatsapp: "Send on WhatsApp",
+      openEmail: "Send by email",
+      another: "Back to the form",
     },
   },
   footer: {
-    tagline: "School management platform. A brand by RYJEC.",
+    tagline: "Academy management platform. A brand by RYJEC.",
     product: "Product",
     company: "Company",
     legal: "Legal",
@@ -654,6 +715,6 @@ export const en: Dict = {
   },
   whatsappFloat: {
     label: "Request free trial on WhatsApp",
-    message: "Hello AsisAcademy, I want to request the free 30-day trial for my school.",
+    message: "Hello AsisAcademy, I want to request the free 30-day trial for my academy.",
   },
 };
